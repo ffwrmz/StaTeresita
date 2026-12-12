@@ -20,30 +20,17 @@ Todos los comandos se corren dentro de la carpeta `StaTeresita`.
 | `GOOGLE_MAPS_API_KEY` | **Secreta** | Variable secreta en EAS, nunca en el repo |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Secreta** | Solo dentro de Supabase (la usan las Edge Functions), nunca en la app |
 
-## 1. Antes de empezar: base de datos (Supabase)
+## 1. Base de datos (Supabase)
 
-Pegar y correr en **Supabase > SQL Editor** (en este orden) los archivos que aún no se hayan corrido:
-
-1. `supabase/migrations/20261123160000_modo_sin_conexion.sql`
-2. `supabase/migrations/20261124160000_finalizar_mi_ruta.sql`
-3. `supabase/migrations/20261124190000_rut_trabajadores.sql`
-4. `supabase/migrations/20261124200000_arreglos_pruebas_v13_r08.sql`
-5. `supabase/migrations/20261124210000_normalizar_rut.sql`
-6. `supabase/migrations/20261125020000_ajustes_permisos.sql`
-7. `supabase/migrations/20261125040000_fuera_de_ruta_inventario.sql`
-8. `supabase/migrations/20261125200000_venta_solo_asignados.sql`
-9. `supabase/migrations/20261125210000_pruebas_furgon_asignado.sql`
-10. `supabase/migrations/20261125220000_pruebas_ajuste_f01_a04.sql`
-11. `supabase/migrations/20261125230000_furgon_dos_trabajadores.sql`
-12. `supabase/migrations/20261125240000_depuracion.sql`
-13. `supabase/migrations/20261125241000_auditoria.sql`
-
-Funciones (Edge Functions) en **Supabase > Edge Functions**:
-
-- **login-rut** (nueva): *Deploy a new function > Via Editor*, nombre `login-rut`, pegar `supabase/functions/login-rut/index.ts`, desplegar y **desactivar "Verify JWT"** en su configuración.
-- **gestionar-trabajador**: reemplazar su código por `supabase/functions/gestionar-trabajador/index.ts` y volver a desplegar.
-
-Después, en la app (entrando con correo), ir a **Trabajadores** y ponerle el **RUT** a cada uno (incluido el gerente).
+1. Crear un proyecto en <https://supabase.com> (o usar el existente).
+2. En **SQL Editor**, correr **todos** los archivos de `supabase/migrations/` **en orden de nombre**
+   (el primero es `20261109000000_esquema_base.sql`). Se pueden repetir sin duplicar datos.
+   En un proyecto que ya está funcionando, correr solo los que falten.
+3. Verificar: `select resultado, count(*) from pruebas.todas() group by 1;` → **PASA 68**.
+4. **Edge Functions** (*Deploy a new function > Via Editor*):
+   - `login-rut`: pegar `supabase/functions/login-rut/index.ts` y **desactivar "Verify JWT"**.
+   - `gestionar-trabajador`: pegar `supabase/functions/gestionar-trabajador/index.ts` (Verify JWT activado).
+5. Crear el primer gerente (ver README, sección 2) y desde la app (**Trabajadores**) crear a los trabajadores con su RUT.
 
 ## 2. Cuenta de Expo y proyecto
 
@@ -97,19 +84,21 @@ Para la tienda Google Play (opcional, cuenta de desarrollador USD 25 una vez): `
 
 ## 6. Publicar cambios después
 
-- Cambios de la app: volver a correr `eas build -p android --profile preview` y compartir el link nuevo
-  (cada trabajador instala encima; no se pierden datos, están en Supabase).
-- Cambios en la base: como siempre, pegar el SQL nuevo en el SQL Editor.
-- (Más adelante se puede activar `eas update` para enviar cambios sin reinstalar.)
+- **Cambios de pantallas, textos y lógica:** `npm run actualizar -- "qué cambió"`.
+  Llegan solos a los teléfonos (aviso "Hay una actualización"). No hay que reinstalar.
+- **Cambios nativos** (librería nueva, permisos, ícono): subir `version` en `app.json` y hacer un build nuevo
+  (`eas build -p android --profile preview` o expo.dev > Builds > Build from GitHub, base directory `StaTeresita`).
+- **Cambios en la base:** crear un archivo nuevo en `supabase/migrations/` y correrlo en el SQL Editor;
+  después verificar las 68 pruebas.
 
 ## 7. Lista antes de operar
 
-- [ ] SQL pendientes corridos (punto 1) y `select * from pruebas.todas();` con todo en PASA.
+- [ ] Migraciones corridas (punto 1) y `select * from pruebas.todas();` con todo en PASA.
 - [ ] login-rut desplegada (sin Verify JWT) y gestionar-trabajador actualizada.
 - [ ] RUT puesto a todos los trabajadores; probar entrar con RUT.
 - [ ] Borrar datos de prueba: correr `supabase/seeds/borrar_datos_prueba_total.sql`.
 - [ ] Clave de Google Maps creada y guardada en EAS; el mapa se ve en el APK.
-- [ ] Unir el PR #1 a `main` en GitHub.
+- [ ] Unir el PR #2 a `main` en GitHub y crear la versión `v1.0.0`.
 - [ ] Supabase plan gratis: el proyecto **se pausa tras 7 días sin uso** y no tiene respaldos automáticos descargables.
       Con uso diario no se pausa; para el negocio conviene el plan Pro (respaldos diarios) o exportar respaldos
       periódicos (*Database > Backups* o `pg_dump`).
