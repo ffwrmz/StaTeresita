@@ -87,7 +87,7 @@ Escanear el QR con Expo Go, o presionar `a` para un emulador Android.
 - **APK (instalación):** en expo.dev > Builds > Build from GitHub (Android, rama `main`, perfil `preview`), o `eas build -p android --profile preview`.
 - **Actualizar los teléfonos sin APK nueva** (cambios de pantallas y lógica): `npm run actualizar -- "qué cambió"`.
   La app avisa "Hay una actualización" y se reinicia. Si se agrega algo nativo, subir `version` en `app.json` y hacer un build nuevo.
-- Guía completa: [docs/PUESTA_EN_MARCHA.md](docs/PUESTA_EN_MARCHA.md).
+- Guía completa: [docs/deploy.md](docs/deploy.md).
 
 ## 6. Demo (10 minutos)
 
@@ -107,6 +107,6 @@ Escanear el QR con Expo Go, o presionar `a` para un emulador Android.
 
 ## Documentación
 
-- [docs/PUESTA_EN_MARCHA.md](docs/PUESTA_EN_MARCHA.md): instalación en los teléfonos y despliegue
+- [docs/deploy.md](docs/deploy.md): instalación en los teléfonos y despliegue
 - [docs/CAMBIOS_APP.txt](docs/CAMBIOS_APP.txt): funcionalidades explicadas en simple
 

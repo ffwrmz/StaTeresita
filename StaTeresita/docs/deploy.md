@@ -3,6 +3,23 @@
 Pasos para dejar la app instalada en los teléfonos Android de los trabajadores (APK) y lista para el negocio.
 Todos los comandos se corren dentro de la carpeta `StaTeresita`.
 
+## Entorno de referencia
+| Elemento | Valor |
+|---|---|
+| Teléfonos | Android 8 o superior |
+| Servidor | Supabase (PostgreSQL, Auth, Edge Functions) |
+| Build | EAS Build, perfil `preview` (APK) |
+| Actualizaciones | EAS Update, canal `preview`, runtime `1.0.0` |
+| Código | `ffwrmz/StaTeresita`, carpeta `StaTeresita/`, tag `v1.0.0` |
+
+## Variables públicas y secretos
+| Nombre | Tipo | Dónde va |
+|---|---|---|
+| `EXPO_PUBLIC_SUPABASE_URL` | Pública | `.env` local y variables de EAS |
+| `EXPO_PUBLIC_SUPABASE_KEY` | Pública (clave publishable) | `.env` local y variables de EAS |
+| `GOOGLE_MAPS_API_KEY` | **Secreta** | Variable secreta en EAS, nunca en el repo |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Secreta** | Solo dentro de Supabase (la usan las Edge Functions), nunca en la app |
+
 ## 1. Antes de empezar: base de datos (Supabase)
 
 Pegar y correr en **Supabase > SQL Editor** (en este orden) los archivos que aún no se hayan corrido:
