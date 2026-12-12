@@ -19,6 +19,7 @@
     "expo-splash-screen": "~58.0.14",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
+    "expo-updates": "~58.0.23",
     "expo-web-browser": "~58.1.0",
     "maplibre-gl": "^6.18.0",
     "react": "19.3.0",
@@ -45,7 +46,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "postinstall": "node ./scripts/copiar-worker-maplibre.js"
+    "postinstall": "node ./scripts/copiar-worker-maplibre.js",
+    "actualizar": "eas update --channel preview --environment preview --message"
   },
   "private": true
 }
