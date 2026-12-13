@@ -49,4 +49,3 @@ Los 4 hallazgos se corrigieron el 13-12-2026 (`src/constants/palette.ts` y estil
 - Pago de **$1.000** en efectivo a **Claudia Morales (prueba)**, hecho sin conexión a las 17:58 y sincronizado al volver la señal.
 Se borran junto con el resto con `supabase/seeds/borrar_datos_prueba_total.sql`.
 
-**Hallazgo menor:** en "Registrar pago", una venta sin descripción aparece como "Claudia Morales (prueba)- null (Debe: …)". Propuesta: no mostrar "null".
