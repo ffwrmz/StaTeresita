@@ -1,0 +1,69 @@
+id,caso,esperado,obtenido,resultado
+P-01,Casero abona $4.000 a la compra A,"saldo A 6000, sigue pendiente, 1 pago, deuda cliente 26000","saldo A 6000.00, pendiente, 1 pago, deuda 26000.00",PASA
+P-02,Casero paga exacto la compra A (DEF-07),saldo A 0 y estado pagada,"saldo A 0.00, pagada",PASA
+P-03,Abono de $15.000 al cliente se reparte FIFO,"A 0 pagada, B 15000, 2 pagos","A 0.00 pagada, B 15000.00, 2 pagos",PASA
+P-04,Abono mayor que la deuda ($30.001),"error y saldos sin cambios, 0 pagos","El abono (30001) supera la deuda (30000.00); A 10000.00, B 20000.00, 0 pagos",PASA
+P-05,Monto 0,error: monto mayor a 0,El monto debe ser mayor a 0; 0 pagos,PASA
+P-06,Monto negativo (-500),error: monto mayor a 0,El monto debe ser mayor a 0; 0 pagos,PASA
+P-07,Método de pago inválido (cheque),error: método inválido,Método de pago inválido; 0 pagos,PASA
+P-08,Usuario sin rol de trabajador intenta cobrar,"error: sin permiso, 0 pagos",Sin permiso para registrar pagos; 0 pagos,PASA
+P-09,Casero desactivado intenta cobrar,error: sin permiso,Sin permiso para registrar pagos,PASA
+P-10,Pago a una compra anulada,error: no hay deuda pendiente,No hay deuda pendiente,PASA
+P-11,Dueño paga por transferencia; queda registrado quién y cómo,"cobrador = dueño, método transferencia",1 pago con cobrador dueño y transferencia,PASA
+P-12,Varios abonos seguidos: total - pagos = saldo (0 descuadres),diferencia 0 en ambas compras,"0 descuadres, deuda final 17500.00",PASA
+P-13,Pago de $50.000 registrado dos veces sobre deuda de $50.000 (AC-PAG-01),"el 2º se rechaza; saldo final 0, nunca negativo; 1 pago","2º: No hay deuda pendiente; saldo 0.00, 1 pago",PASA
+P-14,Falla inyectada al guardar la 2ª parte de un abono FIFO (RNF-INT-02),error; no queda ningún pago ni saldo modificado,"Falla inyectada; 0 pagos, saldo A 10000.00",PASA
+P-15,"30 pagos simulados: parciales, totales y repetidos (RNF-EXA-02)",0 diferencias entre total - pagos y saldo; ningún saldo negativo,"28 pagos guardados, 4 rechazados, 0 diferencias, deuda final 0.00",PASA
+V-01,Casero vende 2 unidades a crédito desde su furgón,"stock 5→3, deuda 20000 pendiente, 1 ítem, 1 movimiento","stock 3, deuda 20000.00 pendiente, 1 ítem, 1 movimiento",PASA
+V-02,Venta de 2 unidades con pie de $5.000,"1 pago de 5000, deuda 15000","1 pago de 5000, deuda 15000.00",PASA
+V-03,Venta al contado,deuda 0 y estado pagada,"deuda 0.00, pagada",PASA
+V-04,Stock insuficiente: pide 6 con 5 en el furgón (AC-03 ERR),"error, stock sigue en 5, no se crea venta","Stock insuficiente de Producto PRUEBA en Furgón PRUEBA; stock 5, 0 ventas",PASA
+V-05,Casero aplica descuento de 10% (límite permitido),"venta aceptada, precio final 9000",precio final 9000,PASA
+V-06,Casero aplica 15% sin aprobación del gerente,"error, no se crea venta, stock intacto","El descuento de Producto PRUEBA supera el 10% y no tiene aprobación; 0 ventas, stock 5",PASA
+V-07,Casero aplica 15% con solicitud aprobada,venta aceptada (8500) y la solicitud queda usada,"precio final 8500, solicitud usada",PASA
+V-08,Casero intenta vender con stock de la bodega,error: solo su furgón; stock de bodega intacto,Solo puedes vender con el stock de tu furgón asignado; stock bodega 5,PASA
+V-09,Usuario con rol cliente intenta vender,error: sin permiso,No tienes permiso para vender,PASA
+V-10,Venta con cantidad 0,error: cantidad inválida,Cantidad inválida en Producto PRUEBA,PASA
+V-11,Casero intenta mover stock de bodega a furgón,error: solo el dueño mueve stock,Solo el dueño puede mover stock; stock bodega 5,PASA
+V-12,Dueño traspasa 3 de bodega a furgón; luego intenta traspasar 3 más,"bodega 2, furgón 8; el segundo traspaso da error y no cambia nada","bodega 2, furgón 8; 2º: Stock insuficiente en la ubicación de origen",PASA
+V-13,Casero desactivado por el gerente intenta vender,"error: sin permiso, no se crea venta",No tienes permiso para vender; 0 ventas,PASA
+R-01,Casero inicia su ruta con 3 clientes asignados (AC-RUT-01),su ruta queda en_curso y ve sus 3 visitas,"en_curso, ve 3 visitas",PASA
+R-02,Casero marca la visita 1 como visitada (AC-RUT-02),1 fila actualizada; el gerente la ve visitada,"1 fila, el gerente ve visitado",PASA
+R-03,Otro casero (C2) intenta ver y marcar la ruta de C1 (AC-SEC-RUT-01),ve 0 visitas y actualiza 0 filas,"ve 0 visitas, actualiza 0 filas",PASA
+R-04,Casero sin clientes asignados intenta iniciar ruta,error: no tiene clientes asignados,No tienes clientes asignados en esta ruta,PASA
+R-05,Casero intenta iniciar una jornada ya finalizada,error: la jornada ya terminó,La jornada de hoy ya terminó,PASA
+R-06,Casero intenta asignarse un cliente en la ruta,rechazado por permisos (solo el gerente asigna),"new row violates row-level security policy for table ""ruta_paradas""",PASA
+R-07,Usuario cliente intenta leer las rutas,ve 0 visitas,ve 0 visitas,PASA
+R-08,Gerente quita un cliente con la ruta del casero en curso (AC-RUT-03),rechazado: la ruta está bloqueada,La ruta de este casero ya está en curso; no se pueden quitar clientes,PASA
+C-01,Gerente aprueba corregir un pago de $4.000 a $3.000,"saldo A 7000, pendiente, pago 3000, solicitud aprobada","saldo 7000.00 pendiente, pago 3000.00",PASA
+C-02,Gerente rechaza la corrección de un pago,"saldo A 6000, pago 4000, solicitud rechazada","saldo 6000.00, pago 4000.00",PASA
+C-03,El casero intenta aprobar su propia solicitud,error de permiso,rechazado por permiso,PASA
+C-04,Gerente aprueba corregir la cantidad vendida de 2 a 1,"stock furgón 4, total 10000, saldo 10000","stock 4, total 10000.00, saldo 10000.00",PASA
+C-05,El pago cambió después de pedir la corrección,"error, pago sin cambios",pago 4000.00,PASA
+D-01,Casero da 10% sobre el total de una compra de $20.000,"venta aceptada, total 18000, descuento 2000","total 18000.00, descuento 2000",PASA
+D-02,Casero da 15% sobre el total sin aprobación,"error, no se crea venta",El descuento supera tu límite (10%) y no tiene aprobación,PASA
+D-03,Casero da 15% sobre el total con solicitud aprobada,venta aceptada (17000) y solicitud usada,"total 17000.00, solicitud usada",PASA
+D-04,Casero sin permiso de descuentos da 5%,error: sin permiso para descuentos,No tienes permiso para hacer descuentos,PASA
+D-05,Casero que solo vende al contado intenta vender a crédito,error: solo al contado,Solo puedes vender al contado,PASA
+F-01,Gerente registra una venta a nombre de un casero (fuera de su ruta),"stock del furgón del casero 5→4, vendedor = casero, registrado por el gerente, visita fuera de ruta","stock 4, vendedor casero true, registra gerente true, fuera de ruta true",PASA
+F-02,Casero intenta registrar una venta a nombre de otro trabajador,error: solo el gerente,Solo el gerente puede registrar ventas a nombre de otro trabajador,PASA
+F-03,Gerente intenta registrar un cobro a nombre de un trabajador desactivado,"error: trabajador no activo, 0 pagos",El trabajador elegido no está activo; 0 pagos,PASA
+I-01,Casero pide agregar 3 unidades a su furgón,solicitud pendiente creada,pendiente,PASA
+I-02,El casero intenta aprobar su propia solicitud de inventario,error de permiso,Solo el gerente puede resolver solicitudes de inventario,PASA
+I-03,Gerente aprueba agregar 3 al furgón,"bodega 5→2, furgón 5→8, aprobada","bodega 2, furgón 8, aprobada",PASA
+I-04,Gerente aprueba agregar 10 con solo 5 en bodega,"error, nada cambia, sigue pendiente","Stock insuficiente en la ubicación de origen; bodega 5, furgón 5, pendiente",PASA
+I-05,Gerente rechaza una solicitud de inventario,"stock sin cambios, rechazada","bodega 5, furgón 5, rechazada",PASA
+A-01,Casero intenta venderle a un cliente que no está en su ruta de hoy,"error: no está en tu ruta, 0 ventas",Este cliente no está en tu ruta de hoy. Pídele al gerente que lo asigne o que registre la venta.; 0 registros,PASA
+A-02,Casero intenta cobrarle a un cliente que no está en su ruta de hoy,"error: no está en tu ruta, 0 pagos",Este cliente no está en tu ruta de hoy. Pídele al gerente que lo asigne o que registre el cobro.; 0 registros,PASA
+A-03,Casero le vende a un cliente que él registró hoy (no asignado),venta aceptada,sin error; 1 registros,PASA
+A-04,Gerente le vende a un cliente que no está en ninguna ruta,venta aceptada,sin error; 1 registros,PASA
+T-01,Gerente asigna 2 trabajadores a un furgón,2 trabajadores en el furgón,2 trabajadores,PASA
+T-02,Se intenta agregar un tercer trabajador al mismo furgón,error: máximo 2,Un furgón puede tener como máximo 2 trabajadores,PASA
+T-03,Un trabajador en dos furgones a la vez,error: ya está en otro furgón,"duplicate key value violates unique constraint ""furgon_trabajadores_un_furgon""",PASA
+T-04,Casero de un furgón compartido vende,"stock del furgón 5→3, acompañante = el otro trabajador","stock 3, acompañante true",PASA
+T-05,El compañero de furgón ve y marca una visita de la ruta del equipo,"ve 1 visita, actualiza 1 fila","ve 1, actualiza 1",PASA
+T-06,Un casero de otro equipo intenta ver y marcar esa ruta,"ve 0, actualiza 0","ve 0, actualiza 0",PASA
+T-07,El compañero finaliza la ruta: queda finalizada para los dos,2 trabajadores con la ruta finalizada,2 finalizadas,PASA
+T-08,El compañero le vende a un cliente de la ruta del equipo,"venta aceptada, acompañante = el principal",acompañante principal true,PASA
+AU-01,Una venta queda registrada en la auditoría,1 fila de auditoría con el casero,1 filas,PASA
+AU-02,Un pago queda registrado en la auditoría,1 fila de auditoría con el casero,1 filas,PASA

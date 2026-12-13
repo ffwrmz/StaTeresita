@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   zonaText: { fontSize: 12, fontWeight: '600', color: Palette.navy, marginLeft: 17 },
   referencia: { fontSize: 12, fontStyle: 'italic', color: Palette.textFaint, marginLeft: 17 },
   sinZona: { backgroundColor: Palette.amberSoft, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 1 },
-  sinZonaText: { fontSize: 10, fontWeight: '800', color: Palette.amber },
+  sinZonaText: { fontSize: 12, fontWeight: '800', color: Palette.amber },
 })
 
 export default DireccionCliente

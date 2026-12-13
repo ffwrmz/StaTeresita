@@ -1,0 +1,11 @@
+tabla_afectada,accion,tiene_usuario,tiene_antes,fecha
+jornadas,INSERT,true,false,2026-12-13 14:12:02.994685+00
+ruta_paradas,DELETE,true,true,2026-12-13 14:12:02.994685+00
+ruta_paradas,INSERT,true,false,2026-12-13 14:12:02.994685+00
+jornadas,DELETE,true,true,2026-12-13 14:12:02.994685+00
+ruta_paradas,UPDATE,true,true,2026-12-13 14:12:02.994685+00
+perfiles,UPDATE,true,true,2026-12-13 14:12:02.994685+00
+perfiles,UPDATE,true,true,2026-12-13 14:12:02.994685+00
+jornadas,INSERT,true,false,2026-12-13 04:16:10.532595+00
+perfiles,UPDATE,true,true,2026-11-27 15:21:01.466526+00
+perfiles,UPDATE,true,true,2026-11-27 15:21:00.071229+00

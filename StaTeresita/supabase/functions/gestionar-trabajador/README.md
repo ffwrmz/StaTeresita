@@ -15,6 +15,7 @@ supabase.functions.invoke('gestionar-trabajador', { body })
 |---|---|---|
 | `crear` | `nombre, email, password, rol ('vendedor' \| 'dueno'), telefono?` | `{ ok, id }` |
 | `activar` / `desactivar` | `id` | `{ ok }` (también desbloquea/bloquea el inicio de sesión) |
+| `cambiar_password` | `id, password` (mín. 6) | `{ ok }`; pone una contraseña nueva sin saber la anterior (no sirve para uno mismo) |
 | `eliminar` | `id` | `{ ok }`, o `409 { error, historial: true }` si tiene ventas, pagos, rutas, etc. |
 
 Los errores vienen como `{ error: 'mensaje en español' }`. No permite desactivarse ni eliminarse a uno mismo.

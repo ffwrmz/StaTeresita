@@ -1,0 +1,40 @@
+# Revisión automática (DEF-05): en cada push o pull request a main y mejoras-ajustes
+# instala las dependencias y revisa los tipos de TypeScript de la app (carpeta StaTeresita/).
+# Las 68 pruebas SQL no corren aquí: necesitan la base de Supabase (ver StaTeresita/evidence/ci/README.md).
+name: CI
+
+on:
+  push:
+    branches: [main, mejoras-ajustes]
+  pull_request:
+    branches: [main, mejoras-ajustes]
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: StaTeresita
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: StaTeresita/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # expo-env.d.ts lo genera "expo start" y no va en el repo; trae los tipos de Expo (ej. importar .css)
+      - name: Tipos de Expo
+        run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
+
+      - name: Revisar tipos (TypeScript)
+        run: npx tsc --noEmit
+
+      # Lint: pendiente. ESLint no está instalado en el proyecto (npm run lint falla).
+      # Al agregarlo (npx expo lint lo configura), activar este paso:
+      # - name: Lint
+      #   run: npm run lint

@@ -1,3 +1,4 @@
+import AvisoActualizacion from '@/components/AvisoActualizacion'
 import SesionYAvisos from '@/components/SesionYAvisos'
 import { Slot } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -8,6 +9,7 @@ const RootLayout = () => {
         <View style={{ flex: 1 }}>
             <Slot />
             <SesionYAvisos />
+            <AvisoActualizacion />
             <StatusBar style='light' />
         </View>
     )

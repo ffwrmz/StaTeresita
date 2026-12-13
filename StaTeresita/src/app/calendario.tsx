@@ -131,7 +131,7 @@ const Calendario = () => {
 
           {delDia.length === 0 && <Text style={styles.vacioDia}>No hay clientes para este día.</Text>}
           {delDia.map((p) => (
-            <View key={`${p.cliente_id}-${p.id ?? p.lista?.id}`} style={styles.fila}>
+            <View key={`${p.cliente_id}-${p.id ?? p.lista?.id}`} style={[styles.fila, { borderLeftWidth: 4, borderLeftColor: p.lista?.color ?? Palette.sky }]}>
               <Pressable style={{ flex: 1, gap: 2 }} onPress={() => router.push({ pathname: '/cliente/[id]', params: { id: p.cliente_id } } as any)}>
                 <Text style={styles.nombre} numberOfLines={1}>{p.cliente?.nombre ?? 'Cliente'}</Text>
                 {p.cliente && <DireccionCliente c={p.cliente} compacta />}
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Palette.card, borderRadius: 12, borderWidth: 1, borderColor: Palette.border, padding: 10 },
   nombre: { fontSize: 14, fontWeight: '700', color: Palette.text },
   etiqueta: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, marginTop: 2 },
-  etiquetaText: { fontSize: 11, fontWeight: '800', color: Palette.onNavy },
+  etiquetaText: { fontSize: 12, fontWeight: '800', color: Palette.onNavy },
 })
 
 export default Calendario

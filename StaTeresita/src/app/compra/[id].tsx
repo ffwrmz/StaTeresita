@@ -70,7 +70,7 @@ const DetalleCompra = () => {
     <View style={styles.container}>
       <View style={[styles.hero, { paddingTop: insets.top + 12 }]}>
         <View style={styles.heroRow}>
-          <Pressable onPress={volver} style={styles.iconButton}>
+          <Pressable hitSlop={8} onPress={volver} style={styles.iconButton}>
             <Ionicons name="arrow-back-outline" size={22} color={Palette.onNavy} />
           </Pressable>
           <View style={{ flex: 1 }}>
