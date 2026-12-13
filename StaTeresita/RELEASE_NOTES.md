@@ -31,6 +31,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 - "Mi inventario" del trabajador con solicitudes de cambio aprobadas por el gerente.
 
 **Gestión**
+- **Cambio de contraseña:** cada usuario cambia la suya en Ajustes (pide la actual); el gerente puede ponerle una nueva a un trabajador que la olvidó.
 - Ajustes de permisos por trabajador (vender, cobrar, crear clientes, descuentos, contado/crédito).
 - Solicitudes de corrección, descuento e inventario con aprobación del gerente.
 - Historial en formato planilla; seguimiento de la posición de los trabajadores.
@@ -54,6 +55,15 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 
 ### Verificación de esta versión
 - 68 pruebas automáticas de base de datos: `select resultado, count(*) from pruebas.todas() group by 1;` → PASA 68.
+
+### Documentación
+- `README.md`: instalación, base de datos desde cero, usuarios de prueba, pruebas, APK y demo.
+- `docs/user-guide.md`: guía de uso para gerente y casero, con preguntas frecuentes.
+- `docs/architecture.md`: arquitectura (componentes, flujo de una venta, modelo de datos, seguridad y decisiones).
+- `docs/deploy.md`: puesta en producción (antes `PUESTA_EN_MARCHA.md`).
+- `docs/runbook.md`: operación del día a día (síntoma, causa, qué hacer y cómo verificar).
+- `docs/recovery.md`: recuperación ante problemas (respaldos, restauración, actualización con errores).
+- `docs/CAMBIOS_APP.txt`: funcionalidades explicadas en simple.
 
 ### Cómo actualizar desde una versión anterior
 1. Correr en Supabase los archivos de `supabase/migrations/` que falten, en orden de nombre.
