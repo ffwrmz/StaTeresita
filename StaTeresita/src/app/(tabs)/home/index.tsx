@@ -174,10 +174,10 @@ const HomeScreen = () => {
               <View style={{ alignItems: 'flex-start' }}><EstadoSync /></View>
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
-              <Pressable onPress={() => router.push('../ajustes')} style={styles.iconButton} accessibilityLabel="Ajustes">
+              <Pressable hitSlop={8} onPress={() => router.push('../ajustes')} style={styles.iconButton} accessibilityLabel="Ajustes">
                 <Ionicons name="settings-outline" size={22} color={Palette.onNavy} />
               </Pressable>
-              <Pressable onPress={() => router.push('../notificaciones')} style={styles.iconButton} accessibilityLabel="Notificaciones">
+              <Pressable hitSlop={8} onPress={() => router.push('../notificaciones')} style={styles.iconButton} accessibilityLabel="Notificaciones">
                 <Ionicons name={noLeidas > 0 ? 'notifications' : 'notifications-outline'} size={22} color={Palette.onNavy} />
                 {noLeidas > 0 && (
                   <View style={styles.badge}><Text style={styles.badgeText}>{noLeidas > 99 ? '99+' : noLeidas}</Text></View>
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
   heroHello: { fontSize: 13, color: Palette.onNavyMuted },
   heroBrand: { fontSize: 22, fontWeight: '800', color: Palette.onNavy },
   badge: { position: 'absolute', top: -4, right: -4, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: Palette.orange, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: Palette.navy },
-  badgeText: { color: Palette.onNavy, fontSize: 10, fontWeight: '800' },
+  badgeText: { color: Palette.onNavy, fontSize: 12, fontWeight: '800' },
   bannerCorr: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Palette.yellow, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, marginBottom: 14 },
   bannerCorrText: { flex: 1, fontSize: 14, fontWeight: '800', color: Palette.navy },
   salir: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 40, borderRadius: 20, paddingHorizontal: 12, backgroundColor: Palette.orange },
@@ -523,7 +523,7 @@ const styles = StyleSheet.create({
   dirRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   dirText: { flex: 1, fontSize: 12, color: Palette.textMuted },
   pill: { alignSelf: 'flex-start', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
-  pillText: { fontSize: 11, fontWeight: '700' },
+  pillText: { fontSize: 12, fontWeight: '700' },
   cobrarBtn: {
     backgroundColor: Palette.navy,
     borderRadius: 10,

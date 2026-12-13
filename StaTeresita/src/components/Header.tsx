@@ -24,7 +24,7 @@ const Header = (props: HeaderProps) => {
 
   return (
     <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
-      <Pressable onPress={volver} style={styles.iconButton}>
+      <Pressable hitSlop={8} onPress={volver} style={styles.iconButton}>
         <Ionicons size={22} color={Palette.onNavy} name='arrow-back-outline' />
       </Pressable>
 

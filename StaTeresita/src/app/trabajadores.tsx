@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   cajaBoton: { flex: 1, backgroundColor: Palette.navy, borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
   cajaBotonText: { color: Palette.onNavy, fontSize: 15, fontWeight: '800' },
   badge: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, marginTop: 4 },
-  badgeText: { fontSize: 11, fontWeight: '800' },
+  badgeText: { fontSize: 12, fontWeight: '800' },
   filtros: { flexDirection: 'row', gap: 8 },
   filtro: { backgroundColor: Palette.card, borderWidth: 1, borderColor: Palette.border, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 7 },
   filtroActivo: { backgroundColor: Palette.navy, borderColor: Palette.navy },

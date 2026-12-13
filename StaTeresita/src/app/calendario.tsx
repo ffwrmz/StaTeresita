@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: Palette.card, borderRadius: 12, borderWidth: 1, borderColor: Palette.border, padding: 10 },
   nombre: { fontSize: 14, fontWeight: '700', color: Palette.text },
   etiqueta: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, marginTop: 2 },
-  etiquetaText: { fontSize: 11, fontWeight: '800', color: Palette.onNavy },
+  etiquetaText: { fontSize: 12, fontWeight: '800', color: Palette.onNavy },
 })
 
 export default Calendario

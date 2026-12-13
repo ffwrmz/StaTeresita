@@ -52,6 +52,7 @@ Estado de cada ítem al cierre (Semana 16), reconstruido desde las entregas del 
 | Notificaciones de rutas y solicitudes | Comunicación gerente–casero | Prueba manual |
 | Actualizaciones por internet (EAS Update) | Evitar reinstalar la APK | Checklist A-08 |
 | Cambio de contraseña (propia y por el gerente) | Operación sin soporte técnico | Checklist A-06, A-07 |
+| Mejoras de accesibilidad (contraste, áreas táctiles, letra mínima 12 px) | Hallazgos de la revisión de accesibilidad | [evidence/calidad](../evidence/calidad/) |
 
 ## Pendiente para una siguiente versión
 - Servidor propio de rutas (RSK-13) y notificaciones push con la app cerrada.

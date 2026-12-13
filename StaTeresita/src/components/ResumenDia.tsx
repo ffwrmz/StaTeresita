@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   cifras: { flexDirection: 'row', gap: 6 },
   cifra: { flex: 1, alignItems: 'center' },
   cifraValor: { fontSize: 18, fontWeight: '900' },
-  cifraTexto: { fontSize: 11, fontWeight: '700' },
+  cifraTexto: { fontSize: 12, fontWeight: '700' },
   monto: { fontSize: 14, fontWeight: '800', color: Palette.text },
   montoSub: { fontSize: 12, fontWeight: '600', color: Palette.textMuted },
   card: { backgroundColor: Palette.card, borderRadius: 16, borderWidth: 1, borderColor: Palette.border, padding: 14, gap: 10 },

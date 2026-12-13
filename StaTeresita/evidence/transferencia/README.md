@@ -13,6 +13,17 @@ Qué se entrega y a quién, para que el sistema se pueda operar y mantener sin e
 | Documentación | `README.md`, `RELEASE_NOTES.md`, `docs/` | [Completar] | [Completar] |
 | Respaldo inicial de la base (`pg_dump`) | [Completar: dónde se guardó] | [Completar] | [Completar] |
 
+## Pruebas de transferencia (GATE-06)
+Las ejecuta una persona que no desarrolló la app, siguiendo solo la documentación.
+
+| Prueba | Criterio | Persona | Fecha | Resultado | Evidencia |
+|---|---|---|---|---|---|
+| TRF-01 | Instalar la APK y entrar con RUT, sin ayuda, en menos de 10 minutos | [Completar] | [Completar] | [Completar] | [Completar] |
+| TRF-02 | Montar la base en un Supabase vacío siguiendo [deploy.md](../../docs/deploy.md): `pruebas.todas()` en PASA sin intervención del equipo | [Completar] | [Completar] | [Completar] | [Completar] |
+| TRF-03 | Como casero: iniciar la ruta, vender a crédito y cobrar un abono (saldo correcto) | [Completar] | [Completar] | [Completar] | [Completar] |
+| TRF-04 | Como gerente: asignar clientes y aprobar un descuento | [Completar] | [Completar] | [Completar] | [Completar] |
+| TRF-05 | Generar una APK nueva con `eas build` e instalarla encima sin perder datos | [Completar] | [Completar] | [Completar] | [Completar] |
+
 ## Sesión de traspaso
 - Fecha y duración: [Completar]
 - Participantes: [Completar]

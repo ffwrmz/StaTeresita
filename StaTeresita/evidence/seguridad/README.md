@@ -13,7 +13,7 @@ Verificación (SQL Editor) — no debe aparecer ninguna regla de INSERT en esas 
 select tablename, policyname, cmd from pg_policies
 where schemaname = 'public' and tablename in ('ventas_pedidos', 'pagos') order by 1, 3;
 ```
-Resultado: captura.png
+Resultado: `politicas.png` (sin reglas de INSERT en `ventas_pedidos` ni `pagos`)
 
 ## 2. Permisos por rol (RLS) probados automáticamente
 - Un casero no ve ni marca la ruta de otro: R-03, T-06.

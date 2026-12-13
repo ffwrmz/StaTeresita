@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   numero: { fontSize: 14, fontWeight: '700', color: Palette.text },
   pasado: { color: Palette.textFaint },
   conteo: { minWidth: 18, height: 16, borderRadius: 8, paddingHorizontal: 4, backgroundColor: Palette.navySoft, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
-  conteoText: { fontSize: 10, fontWeight: '800', color: Palette.navy },
+  conteoText: { fontSize: 12, fontWeight: '800', color: Palette.navy },
 })
 
 export default CalendarioMes

@@ -582,11 +582,11 @@ const PantallaRuta = ({ modo }: { modo: ModoRuta }) => {
             />
             {!organizando && ubicacionEstado === 'ok' && (
               <View style={styles.botonesMapa}>
-                <Pressable style={[styles.botonMapa, seguirme && styles.botonMapaOn]} onPress={() => setSeguirme((v) => !v)}
+                <Pressable hitSlop={8} style={[styles.botonMapa, seguirme && styles.botonMapaOn]} onPress={() => setSeguirme((v) => !v)}
                   accessibilityLabel={seguirme ? 'Dejar de seguirme' : 'Seguirme en el mapa'}>
                   <Ionicons name="navigate" size={20} color={seguirme ? Palette.onNavy : Palette.textFaint} />
                 </Pressable>
-                <Pressable style={styles.botonMapa} onPress={() => { setSeguirme(false); setNorte((n) => n + 1) }} accessibilityLabel="Mirar al norte">
+                <Pressable hitSlop={8} style={styles.botonMapa} onPress={() => { setSeguirme(false); setNorte((n) => n + 1) }} accessibilityLabel="Mirar al norte">
                   <Text style={styles.norteText}>N</Text>
                 </Pressable>
               </View>
@@ -744,7 +744,7 @@ const PantallaRuta = ({ modo }: { modo: ModoRuta }) => {
                     )}
                     <View style={[styles.iconos, organizando && styles.iconosCompactos]}>
                       {organizando && c && (
-                        <Pressable style={[styles.icono, styles.iconoCompacto, { backgroundColor: Palette.navySoft }]} hitSlop={8} accessibilityLabel="Ver ficha del cliente"
+                        <Pressable style={[styles.icono, styles.iconoCompacto, { backgroundColor: Palette.navySoft }]} hitSlop={10} accessibilityLabel="Ver ficha del cliente"
                           onPress={() => router.push({ pathname: '/cliente/[id]', params: { id: c.id } } as any)}>
                           <Ionicons name="person-outline" size={15} color={Palette.navy} />
                         </Pressable>
@@ -880,7 +880,7 @@ const styles = StyleSheet.create({
   botonMapa: { width: 40, height: 40, borderRadius: 20, backgroundColor: Palette.mapaVelo, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Palette.border, shadowColor: Palette.shadow, shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   botonMapaOn: { backgroundColor: Palette.navy, borderColor: Palette.navy },
   norteText: { fontSize: 14, fontWeight: '900', color: Palette.navy },
-  fueraRuta: { fontSize: 11, fontWeight: '800', color: Palette.lilac, backgroundColor: Palette.lilacSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  fueraRuta: { fontSize: 12, fontWeight: '800', color: Palette.lilac, backgroundColor: Palette.lilacSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   reorganizar: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: Palette.navySoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   reorganizarText: { fontSize: 12, fontWeight: '800', color: Palette.navy },
   pie: { padding: 12, borderTopWidth: 1, borderTopColor: Palette.border, backgroundColor: Palette.cream },
@@ -903,7 +903,7 @@ const styles = StyleSheet.create({
   cardPendiente: { borderColor: Palette.navySoft, borderLeftWidth: 5, borderLeftColor: Palette.navy },
   cardVisitada: { backgroundColor: Palette.greenSoft, borderColor: Palette.green, borderLeftColor: Palette.green },
   cardNoEstaba: { backgroundColor: Palette.amberSoft, borderColor: Palette.orange, borderLeftColor: Palette.orange },
-  grupo: { fontSize: 11, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6, marginTop: 4 },
+  grupo: { fontSize: 12, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6, marginTop: 4 },
   completada: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: Palette.greenSoft, borderRadius: 12, padding: 10 },
   completadaText: { flex: 1, fontSize: 13, fontWeight: '700', color: Palette.green },
   leyenda: { flexDirection: 'row', gap: 14, paddingHorizontal: 2 },
@@ -925,7 +925,7 @@ const styles = StyleSheet.create({
   cuotaFila: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   cuotaTitulo: { fontSize: 14, fontWeight: '800', color: Palette.text },
   cuotaTotal: { fontSize: 16, fontWeight: '800' },
-  cuotaSub: { fontSize: 11, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 6 },
+  cuotaSub: { fontSize: 12, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 6 },
   cuotaTexto: { flex: 1, fontSize: 13, color: Palette.text },
   cuotaMonto: { fontSize: 13, fontWeight: '800', color: Palette.text },
   cuotaError: { fontSize: 13, color: Palette.amber },

@@ -668,7 +668,7 @@ const GestionInventario = () => {
                 </View>
                 {editable ? (
                   <View style={styles.stepper}>
-                    <Pressable onPress={() => moverUno(s.producto_id, -1)} style={styles.menos} hitSlop={6}>
+                    <Pressable onPress={() => moverUno(s.producto_id, -1)} style={styles.menos} hitSlop={8}>
                       <Ionicons name="remove" size={18} color={Palette.navy} />
                     </Pressable>
                     <Text style={styles.stepperNum}>{s.cantidad}</Text>
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
   prodDetalle: { backgroundColor: Palette.cream, borderTopWidth: 1, borderTopColor: Palette.border, padding: 12, gap: 12 },
   datosFila: { flexDirection: 'row', gap: 8 },
   dato: { flex: 1, backgroundColor: Palette.card, borderWidth: 1, borderColor: Palette.border, borderRadius: 10, padding: 10 },
-  datoLabel: { fontSize: 11, fontWeight: '600', color: Palette.textMuted, marginBottom: 4 },
+  datoLabel: { fontSize: 12, fontWeight: '600', color: Palette.textMuted, marginBottom: 4 },
   datoValor: { fontSize: 14, fontWeight: '700', color: Palette.text },
   datoInput: { backgroundColor: Palette.card, borderWidth: 1, borderColor: Palette.border, borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 15, fontWeight: '700', color: Palette.text },
   ingresoFila: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },

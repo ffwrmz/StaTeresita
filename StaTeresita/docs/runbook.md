@@ -14,6 +14,24 @@ Para instalar o publicar ver [deploy.md](deploy.md). Si se perdieron datos o se 
 | Cambios recientes | `select tabla_afectada, accion, usuario_id, fecha from auditoria_movimientos order by fecha desc limit 20;` | Los cambios calzan con lo que hizo el equipo | Ante cualquier duda de "quién cambió esto" |
 | Teléfonos con cosas sin subir | En la app, aviso "N por subir" / "no se pudo subir" | No aparece el aviso | Al final del día |
 
+## Escenario de falla demostrado: pérdida de conexión durante un cobro
+
+| | |
+|---|---|
+| **Falla** | El teléfono queda sin señal (modo avión) mientras el casero registra un pago de $20.000 |
+| **Síntoma** | En la pantalla aparece "Sin conexión"; al guardar: "Pago guardado sin conexión. Se subirá solo cuando vuelva la señal."; arriba: "Sin conexión · 1 por subir" |
+| **Comportamiento** | La app no se congela; el pago queda en la cola del teléfono y la ficha muestra el saldo como si ya se hubiera cobrado |
+| **Recuperación** | Automática: al volver la señal (o cada 30 s) la cola se sube en orden; el id de la acción evita duplicados |
+| **Verificación** | En la base: el pago quedó registrado una sola vez a las 11:43 del 13-12-2026 y el saldo de la compra bajó de $24.000 a $4.000 |
+| **Evidencia** | [evidence/aceptacion](../evidence/aceptacion/) A-05 (`A-05_pago_sin_conexion.jpg`, `A-05_por_subir.jpg`) |
+
+## Cómo se observa la salud del sistema
+- **Base y reglas:** `pruebas.todas()` → PASA 68 (revisión rápida de salud, arriba).
+- **Quién cambió qué:** `auditoria_movimientos` (ventas, pagos, clientes, trabajadores, rutas, ajustes).
+- **En cada teléfono:** la pastilla de sincronización ("Sin conexión · N por subir", "N no se pudo subir") con el detalle de cada acción y su error.
+- **Servidor:** Supabase > Logs (base de datos y Edge Functions) para errores de `login-rut` o `gestionar-trabajador`.
+- **Versiones publicadas:** `eas update:list --branch preview`; volver atrás con `eas update:republish` ([recovery.md](recovery.md)).
+
 ## Problemas frecuentes
 
 ### 1. No puede iniciar sesión

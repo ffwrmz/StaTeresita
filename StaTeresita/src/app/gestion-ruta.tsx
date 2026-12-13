@@ -347,7 +347,7 @@ const GestionRuta = () => {
                     <Text style={styles.sub}>{c.furgon ? `${c.furgon} · ` : ''}{lista.length} {lista.length === 1 ? 'cliente asignado' : 'clientes asignados'}</Text>
                   </View>
                   {lista.length > 0 && (
-                    <Pressable style={styles.botonMapa} onPress={() => setMapaDe(c)} accessibilityLabel={`Ver la ruta de ${c.nombre} en el mapa`} hitSlop={4}>
+                    <Pressable style={styles.botonMapa} onPress={() => setMapaDe(c)} accessibilityLabel={`Ver la ruta de ${c.nombre} en el mapa`} hitSlop={6}>
                       <Ionicons name="map-outline" size={18} color={Palette.navy} />
                     </Pressable>
                   )}
@@ -584,7 +584,7 @@ const styles = StyleSheet.create({
   paradaNombre: { fontSize: 15, fontWeight: '700', color: Palette.text },
   acciones: { alignItems: 'center', gap: 2 },
   preFila: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: Palette.navySoft, borderRadius: 12, padding: 10 },
-  grupoTitulo: { fontSize: 11, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
+  grupoTitulo: { fontSize: 12, fontWeight: '800', color: Palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 4 },
   mostrarOcultos: { fontSize: 12, fontWeight: '700', color: Palette.orange, paddingHorizontal: 4 },
   preCaja: { backgroundColor: Palette.navySoft, borderRadius: 12, padding: 8, gap: 6 },
   preTitulo: { fontSize: 13, fontWeight: '800', color: Palette.navy },

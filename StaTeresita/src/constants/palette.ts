@@ -6,7 +6,7 @@ export const Palette = {
   navy: '#262C60',
   navyDark: '#1B2050',
   navySoft: '#EAEBF5',
-  orange: '#E8590C',
+  orange: '#C2410C', // botones con texto blanco: 5,2:1 (WCAG AA); antes #E8590C (3,6:1)
 
   // Fondos y superficies
   cream: '#F6F3EA',
@@ -17,7 +17,7 @@ export const Palette = {
   // Texto
   text: '#1E2243',
   textMuted: '#6F6F68',
-  textFaint: '#9A988E',
+  textFaint: '#6F6F68', // pistas y placeholders: 4,6:1 sobre crema; antes #9A988E (2,8:1)
 
   // Estados
   green: '#1E7A46',

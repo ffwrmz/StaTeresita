@@ -212,7 +212,7 @@ const MiRuta = () => {
 }
 
 const styles = StyleSheet.create({
-  fueraRuta: { alignSelf: 'flex-start', fontSize: 11, fontWeight: '800', color: Palette.lilac, backgroundColor: Palette.lilacSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  fueraRuta: { alignSelf: 'flex-start', fontSize: 12, fontWeight: '800', color: Palette.lilac, backgroundColor: Palette.lilacSoft, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   container: { flex: 1, backgroundColor: Palette.cream },
   content: { padding: 16, gap: 10, paddingBottom: 40 },
   resumen: { backgroundColor: Palette.navy, borderRadius: 18, padding: 16 },

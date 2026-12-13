@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   pieCol: { flex: 1, gap: 2 },
   pieLabel: { fontSize: 12, fontWeight: '700', color: Palette.textMuted },
   pieValor: { fontSize: 17, fontWeight: '900', color: Palette.navy },
-  pieSub: { fontSize: 11, color: Palette.textMuted },
+  pieSub: { fontSize: 12, color: Palette.textMuted },
 })
 
 export default Historial

@@ -300,9 +300,9 @@ const RegistrarVenta = () => {
               </View>
               <View style={styles.lineaFila}>
                 <View style={styles.stepper}>
-                  <Pressable style={styles.stepBtn} onPress={() => cambiarCantidad(l, -1)}><Ionicons name="remove" size={18} color={Palette.navy} /></Pressable>
+                  <Pressable hitSlop={8} style={styles.stepBtn} onPress={() => cambiarCantidad(l, -1)}><Ionicons name="remove" size={18} color={Palette.navy} /></Pressable>
                   <Text style={styles.stepNum}>{l.cantidad}</Text>
-                  <Pressable style={styles.stepBtn} onPress={() => cambiarCantidad(l, 1)}><Ionicons name="add" size={18} color={Palette.navy} /></Pressable>
+                  <Pressable hitSlop={8} style={styles.stepBtn} onPress={() => cambiarCantidad(l, 1)}><Ionicons name="add" size={18} color={Palette.navy} /></Pressable>
                 </View>
                 <Text style={styles.subtotal}>{clp(Number(l.producto.precio_venta) * l.cantidad)}</Text>
               </View>

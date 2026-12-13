@@ -5,6 +5,8 @@
 Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositorio
 `ffwrmz/StaTeresita` (rama `main`, después de unir el PR #2).
 
+- **Artefacto:** APK v1.0.0 (EAS Build, perfil `preview`): [Completar enlace de expo.dev]
+
 ### Requisitos
 - Android 8 o superior (APK generada con EAS Build, perfil `preview`).
 - Proyecto Supabase con todas las migraciones de `supabase/migrations/` aplicadas en orden
@@ -52,10 +54,16 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 | DEF-06 | README de plantilla | README actual |
 | DEF-08 | Un trabajador desactivado podía vender | V-13 |
 | DEF-09 | Se podían quitar clientes de una ruta ya iniciada | R-08 |
+| DEF-10 | Montar la base desde cero fallaba (faltaban las tablas base) | Migraciones de esquema y reglas base; cierre definitivo con el despliegue en limpio (GATE-03) |
+| DEF-12 | 2 errores de tipos en TypeScript | 0 errores; CI en verde |
+| — | Accesibilidad: botones naranjas (3,6:1), texto tenue (2,8:1), íconos de 40 dp y letras de 10–11 px | Contraste 5,2:1 y 4,6:1, áreas táctiles ≥ 48 dp y letra mínima 12 px (`evidence/calidad`) |
+| — | "Registrar pago" mostraba "null" en ventas sin descripción | Muestra solo el nombre del cliente y la deuda |
 | — | Ventas y pagos podían insertarse sin pasar por las validaciones | 68 PASA tras el cambio |
 
 ### Verificación de esta versión
 - 68 pruebas automáticas de base de datos: `select resultado, count(*) from pruebas.todas() group by 1;` → PASA 68.
+- Aceptación en el celular: 9/9 pruebas en Pasa, con fotos (`evidence/aceptacion/`).
+- CI en GitHub Actions en verde (instalación + TypeScript sin errores).
 - Evidencias (pruebas, regresión, aceptación, seguridad, auditoría, transferencia): carpeta `evidence/` (índice en `evidence/README.md`).
 
 ### Documentación
@@ -69,6 +77,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 - `product/backlog-final.md`: estado final del backlog (hecho, descartado, pendiente).
 - `risk/registro-final.md`: registro de riesgos final.
 - `IA-USAGE.md`: uso de inteligencia artificial en el proyecto.
+- `docs/go-no-go.md`: acta de liberación (criterios GATE-01 a GATE-06 y decisión).
 
 ### Cómo actualizar desde una versión anterior
 1. Correr en Supabase los archivos de `supabase/migrations/` que falten, en orden de nombre.
@@ -80,5 +89,5 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 - Solo Android probado (iOS no verificado).
 - El cálculo de caminos usa el servidor público de OSRM (demostración); para uso intensivo conviene un servicio propio.
 - Supabase en plan gratuito: el proyecto se pausa tras 7 días sin uso y no tiene respaldos automáticos.
-- La APK no viene de Play Store, por eso Android muestra un aviso de Play Protect al instalar ("Más detalles" > "Instalar de todas formas").
+- **DEF-13:** la APK no viene de Play Store, por eso Android muestra un aviso de Play Protect al instalar ("Más detalles" > "Instalar de todas formas").
 - No hay pruebas automáticas de la interfaz (solo de base de datos y tipos).

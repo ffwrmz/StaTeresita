@@ -26,7 +26,19 @@ select * from pruebas.todas();                                -- detalle (id, ca
 | AU | `pruebas.auditoria()` | 2 | Ventas y pagos quedan en la auditoría |
 | | **Total** | **68** | |
 
+## Integridad: invariantes y cómo se prueban
+
+| Invariante | Mecanismo | Prueba |
+|---|---|---|
+| Saldo de la venta = total − pagos; nunca negativo | `registrar_pago` en una transacción + trigger `trigger_actualizar_saldo`; `check (saldo_pendiente >= 0)` | P-01 a P-04, P-12; P-15 (30 pagos parciales, repetidos y excesivos: 0 diferencias) |
+| Abono a la deuda más antigua primero (FIFO) | `registrar_pago` reparte por fecha de compra | P-03, P-12; A-03 en el celular |
+| Todo o nada | Cada venta/pago es una sola transacción en el servidor | P-14: falla inyectada en la 2ª parte de un abono → 0 pagos y saldos sin cambio (RNF-INT-02) |
+| No pagar dos veces la misma deuda | Validación de deuda dentro de la transacción | P-13: pago de $50.000 dos veces sobre deuda de $50.000 → el 2º se rechaza (AC-PAG-01) |
+| Cobros simultáneos no se pisan | `select … for update` sobre las ventas con deuda en `registrar_pago` (bloquea las filas hasta terminar) | Por diseño (revisado en `20261125230000_furgon_dos_trabajadores.sql`) |
+| Stock nunca negativo | `check (cantidad >= 0)` en `inventario_stock` + validación en `registrar_venta` | V-04 (pide 6 con 5 en el furgón → rechazado), V-12 |
+| Reintentos sin duplicar (sin conexión) | Cada acción lleva un id del teléfono; `ejecutar_accion_offline` guarda el id y no la aplica dos veces | A-05: el pago hecho en modo avión se subió **una sola vez** (verificado en la base: saldo $24.000 → $4.000) |
+
 ## Evidencia
-- `pruebas_todas.csv`: [Pegar: exportar el resultado de `select * from pruebas.todas();` con el botón de descarga CSV del SQL Editor]
-- `resumen_68_pasa.png`: [Pegar: captura del resumen `PASA | 68`]
-- Fecha de ejecución: [Completar]
+- `pruebas_todas.csv`: resultado de `select * from pruebas.todas();` (68 filas, todas PASA)
+- `resumen_68_pasa.png`: captura del resumen `PASA | 68`
+- Fecha de ejecución: 13-12-2026

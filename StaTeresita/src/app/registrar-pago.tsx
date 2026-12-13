@@ -132,7 +132,7 @@ const RegistrarPago = () => {
         <Pressable style={styles.selectorContainer} onPress={() => setModalVisible(true)}>
           <Text style={[styles.selectorText, !ventaSeleccionada && styles.placeholderText]}>
             {ventaSeleccionada 
-              ? `${ventaSeleccionada.clientes?.nombre}- ${ventaSeleccionada.descripcion} (Debe: $${formatearMoneda(ventaSeleccionada.saldo_pendiente)})` 
+              ? `${ventaSeleccionada.clientes?.nombre}${ventaSeleccionada.descripcion ? ` - ${ventaSeleccionada.descripcion}` : ''} (Debe: $${formatearMoneda(ventaSeleccionada.saldo_pendiente)})`
               : 'Seleccionar deuda...'}
           </Text>
           <Ionicons name="chevron-down" size={20} color={Palette.textMuted} />
@@ -191,7 +191,7 @@ const RegistrarPago = () => {
                   }}
                 >
                   <View>
-                    <Text style={styles.ventaNombre}>{item.clientes?.nombre} - {item.descripcion}</Text>
+                    <Text style={styles.ventaNombre}>{item.clientes?.nombre}{item.descripcion ? ` - ${item.descripcion}` : ''}</Text>
 
                     <Text style={styles.ventaSaldo}>Deuda: ${formatearMoneda(item.saldo_pendiente)}</Text>
                   </View>
