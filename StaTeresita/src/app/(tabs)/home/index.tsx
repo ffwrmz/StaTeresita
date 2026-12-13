@@ -174,11 +174,9 @@ const HomeScreen = () => {
               <View style={{ alignItems: 'flex-start' }}><EstadoSync /></View>
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
-              {esDueno && (
-                <Pressable onPress={() => router.push('../ajustes')} style={styles.iconButton} accessibilityLabel="Ajustes">
-                  <Ionicons name="settings-outline" size={22} color={Palette.onNavy} />
-                </Pressable>
-              )}
+              <Pressable onPress={() => router.push('../ajustes')} style={styles.iconButton} accessibilityLabel="Ajustes">
+                <Ionicons name="settings-outline" size={22} color={Palette.onNavy} />
+              </Pressable>
               <Pressable onPress={() => router.push('../notificaciones')} style={styles.iconButton} accessibilityLabel="Notificaciones">
                 <Ionicons name={noLeidas > 0 ? 'notifications' : 'notifications-outline'} size={22} color={Palette.onNavy} />
                 {noLeidas > 0 && (

@@ -1,3 +1,4 @@
+import CambiarClave from '@/components/CambiarClave'
 import Header from '@/components/Header'
 import { Palette } from '@/constants/palette'
 import { DESCUENTO_POR_DEFECTO, guardarDescuentoGeneral, guardarPermisos, leerDescuentoGeneral, Permisos, permisosDe } from '@/lib/ajustes'
@@ -13,8 +14,9 @@ interface Casero extends Permisos { id: string; nombre: string }
 
 const numero = (t: string) => { const n = Number(t.replace(',', '.')); return isNaN(n) ? null : n }
 
-// Ajustes (solo gerente): descuento máximo que un casero puede dar sin pedir aprobación,
-// y los permisos de cada casero (vender, cobrar, crear clientes y su propio límite de descuento).
+// Ajustes. Todos: "Mi cuenta" (cambiar mi contraseña).
+// Gerente, además: descuento máximo que un casero puede dar sin pedir aprobación,
+// y los permisos de cada casero (vender, cobrar, crear clientes y su propio límite de descuento) y su contraseña.
 const Ajustes = () => {
   const [cargando, setCargando] = useState(true)
   const [soyGerente, setSoyGerente] = useState(false)
@@ -25,13 +27,18 @@ const Ajustes = () => {
   const [limiteTipo, setLimiteTipo] = useState<Record<string, '%' | '$'>>({})
   const [ocupado, setOcupado] = useState<string | null>(null)
   const [faltaSql, setFaltaSql] = useState(false)
+  // Cambio de contraseña: 'yo' = la mía; o el casero al que el gerente le pone una nueva
+  const [clave, setClave] = useState<'yo' | { id: string; nombre: string } | null>(null)
 
   const cargar = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser()
+    let gerente = false
     if (user) {
       const { data: perfil } = await supabase.from('perfiles').select('rol').eq('id', user.id).single()
-      setSoyGerente(esGerente(perfil?.rol))
+      gerente = esGerente(perfil?.rol)
+      setSoyGerente(gerente)
     }
+    if (!gerente) { setCargando(false); return }
     const [g, ps, aj] = await Promise.all([
       leerDescuentoGeneral(),
       supabase.from('perfiles').select('*').eq('rol', 'vendedor').order('nombre'),
@@ -82,11 +89,20 @@ const Ajustes = () => {
 
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
-      <Header title="Ajustes" subtitle="Descuentos y permisos de los caseros" />
-      {cargando ? <ActivityIndicator size="large" color={Palette.navy} style={{ marginTop: 40 }} /> : !soyGerente ? (
-        <Text style={styles.vacio}>Solo el gerente puede cambiar los ajustes.</Text>
-      ) : (
+      <Header title="Ajustes" subtitle={soyGerente ? 'Mi cuenta, descuentos y permisos de los caseros' : 'Mi cuenta'} />
+      {cargando ? <ActivityIndicator size="large" color={Palette.navy} style={{ marginTop: 40 }} /> : (
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <Text style={styles.seccion}>Mi cuenta</Text>
+          <Pressable style={[styles.card, styles.filaTop]} onPress={() => setClave('yo')}>
+            <Ionicons name="key-outline" size={22} color={Palette.navy} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.titulo}>Cambiar mi contraseña</Text>
+              <Text style={styles.sub}>Pide la contraseña actual y la nueva dos veces.</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Palette.navy} />
+          </Pressable>
+
+          {soyGerente && (<>
           {faltaSql && (
             <View style={styles.aviso}>
               <Ionicons name="warning-outline" size={18} color={Palette.amber} />
@@ -172,14 +188,20 @@ const Ajustes = () => {
                     </View>
                     </>
                     )}
+                    <Pressable style={[styles.botonSec, styles.botonClave]} onPress={() => setClave({ id: c.id, nombre: c.nombre })}>
+                      <Ionicons name="key-outline" size={18} color={Palette.navy} />
+                      <Text style={styles.botonSecText}>Cambiar contraseña</Text>
+                    </Pressable>
                   </View>
                 )}
               </View>
             )
           })}
           <Text style={styles.nota}>El gerente siempre tiene todos los permisos. Los cambios se aplican al tiro, también en la base de datos.</Text>
+          </>)}
         </ScrollView>
       )}
+      <CambiarClave visible={clave !== null} onClose={() => setClave(null)} trabajador={clave && clave !== 'yo' ? clave : undefined} />
     </SafeAreaView>
   )
 }
@@ -203,6 +225,7 @@ const styles = StyleSheet.create({
   botonText: { color: Palette.onNavy, fontSize: 15, fontWeight: '800' },
   botonSec: { backgroundColor: Palette.navySoft, borderRadius: 12, paddingHorizontal: 18, height: 48, justifyContent: 'center' },
   botonSecText: { color: Palette.navy, fontSize: 15, fontWeight: '800' },
+  botonClave: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { backgroundColor: Palette.navySoft, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   chipActivo: { backgroundColor: Palette.navy },

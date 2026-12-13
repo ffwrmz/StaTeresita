@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
     });
 
-    // Solo el dueño (activo) puede usar esta función
+    // Solo el dueño (activo) puede usar esta función (crear, activar/desactivar, eliminar, cambiar_password)
     const { data: rol } = await user.rpc("get_rol_usuario");
     const { data: me } = await user.auth.getUser();
     if (rol !== "dueno" || !me?.user) return json({ error: "Solo el gerente puede administrar trabajadores." }, 403);
@@ -73,6 +73,19 @@ Deno.serve(async (req) => {
 
     const id = String(body.id ?? "");
     if (!id) return json({ error: "Falta el trabajador." }, 400);
+
+    // Poner una contraseña nueva a un trabajador (sin saber la anterior)
+    if (accion === "cambiar_password") {
+      const password = String(body.password ?? "");
+      if (password.length < 6) return json({ error: "La contraseña debe tener al menos 6 caracteres." }, 400);
+      if (id === me.user.id) return json({ error: "Tu propia contraseña se cambia en Ajustes > Cambiar mi contraseña." }, 400);
+      const { data: perfil } = await admin.from("perfiles").select("id").eq("id", id).maybeSingle();
+      if (!perfil) return json({ error: "No existe ese trabajador." }, 404);
+      const { error } = await admin.auth.admin.updateUserById(id, { password });
+      if (error) return json({ error: "No se pudo cambiar la contraseña: " + error.message }, 400);
+      return json({ ok: true });
+    }
+
     if (id === me.user.id) return json({ error: "No puedes desactivarte ni eliminarte a ti mismo." }, 400);
 
     if (accion === "activar" || accion === "desactivar") {
