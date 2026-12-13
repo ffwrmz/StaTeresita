@@ -25,7 +25,7 @@ export default function TabLayout() {
         name="home/index"
         options={{
           title: 'Inicio',
-          tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={24} color={color} />,
+          tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={24} color={color as string} />,
         }}
       />
     </Tabs>

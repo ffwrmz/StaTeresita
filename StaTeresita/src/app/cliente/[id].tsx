@@ -380,7 +380,7 @@ const HistorialCliente = () => {
                           <Text style={[styles.celda, { flex: COLUMNAS[0].f }]}>{f.fecha}</Text>
                           <Text style={[styles.celda, styles.celdaNum, { flex: COLUMNAS[1].f }]}>{f.abono}</Text>
                           <Text style={[styles.celda, styles.celdaNum, styles.celdaSaldo, { flex: COLUMNAS[2].f }]}>{f.saldo}</Text>
-                          <View style={[styles.celda, styles.celdaUltima, { flex: COLUMNAS[3].f, alignItems: 'center' }]}>
+                          <View style={[styles.celda, { flex: COLUMNAS[3].f, alignItems: 'center' }]}>
                             {f.metodo ? <Ionicons name={f.metodo === 'transferencia' ? 'swap-horizontal' : 'cash-outline'} size={18} color={Palette.navy} /> : null}
                             {!!f.quien && <Text style={styles.quien} numberOfLines={1}>{f.quien}</Text>}
                           </View>

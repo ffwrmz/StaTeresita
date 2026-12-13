@@ -48,6 +48,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 | DEF-02 | La auditoría no se escribía | AU-01, AU-02 |
 | DEF-03 | La ruta se perdía al cerrar la app | R-01 a R-08 |
 | DEF-04 | Había que iniciar sesión cada vez | `persistSession: true` |
+| DEF-05 | No había revisión automática al subir cambios | CI en GitHub Actions (`.github/workflows/ci.yml`): instala dependencias y revisa tipos (0 errores) |
 | DEF-06 | README de plantilla | README actual |
 | DEF-08 | Un trabajador desactivado podía vender | V-13 |
 | DEF-09 | Se podían quitar clientes de una ruta ya iniciada | R-08 |
@@ -55,6 +56,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 
 ### Verificación de esta versión
 - 68 pruebas automáticas de base de datos: `select resultado, count(*) from pruebas.todas() group by 1;` → PASA 68.
+- Evidencias (pruebas, regresión, aceptación, seguridad, auditoría, transferencia): carpeta `evidence/` (índice en `evidence/README.md`).
 
 ### Documentación
 - `README.md`: instalación, base de datos desde cero, usuarios de prueba, pruebas, APK y demo.
@@ -64,14 +66,16 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 - `docs/runbook.md`: operación del día a día (síntoma, causa, qué hacer y cómo verificar).
 - `docs/recovery.md`: recuperación ante problemas (respaldos, restauración, actualización con errores).
 - `docs/CAMBIOS_APP.txt`: funcionalidades explicadas en simple.
+- `product/backlog-final.md`: estado final del backlog (hecho, descartado, pendiente).
+- `risk/registro-final.md`: registro de riesgos final.
+- `IA-USAGE.md`: uso de inteligencia artificial en el proyecto.
 
 ### Cómo actualizar desde una versión anterior
 1. Correr en Supabase los archivos de `supabase/migrations/` que falten, en orden de nombre.
 2. Instalar la APK nueva (perfil `preview`). Desde esta versión, los cambios siguientes llegan solos por internet.
 
 ### Limitaciones conocidas
-- **DEF-05:** no hay revisión automática (CI) al subir cambios a GitHub *(pendiente para el tag final)*.
-- `npm run lint` no corre (falta instalar ESLint); `npx tsc --noEmit` muestra 2 avisos de tipos que no afectan el funcionamiento.
+- `npm run lint` no corre (falta instalar ESLint); el paso de lint quedó comentado en el CI.
 - `npm audit`: 1 vulnerabilidad crítica y 1 alta en herramientas de desarrollo (no van dentro de la APK).
 - Solo Android probado (iOS no verificado).
 - El cálculo de caminos usa el servidor público de OSRM (demostración); para uso intensivo conviene un servicio propio.

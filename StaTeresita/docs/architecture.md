@@ -118,14 +118,19 @@ erDiagram
 
 ## 6. Decisiones principales
 
-| Decisión | Alternativa descartada | Motivo |
-|---|---|---|
-| App → Supabase directo (REST/RPC) | API propia (ej. Express) | Menos piezas que mantener; RLS y RPC cubren permisos y reglas |
-| Reglas de dinero en RPC transaccionales (`registrar_venta`, `registrar_pago` con abono FIFO) | Insert + update desde la app | La app hacía dos pasos y el saldo podía quedar mal (DEF-01); en la base es todo o nada |
-| Modo sin conexión con cola ordenada e ids del teléfono + `ejecutar_accion_offline` | Guardar y reenviar sin control | Reintentar no duplica ventas ni pagos |
-| Auditoría con triggers en la base | Escribir la auditoría desde la app | No depende de que la app lo recuerde (DEF-02) |
-| Inicio con RUT vía Edge Function | Correo y contraseña | Los trabajadores conocen su RUT; el correo queda interno |
-| EAS Update para cambios de JavaScript | Una APK nueva por cada cambio | Los teléfonos se actualizan solos |
+Los IDs DA-xx y ADR-02 corresponden a la guía de la Semana 13.
+
+| Decisión | Alternativa descartada | Motivo | Registro |
+|---|---|---|---|
+| App → Supabase directo (REST/RPC) | API propia (ej. Express) | Menos piezas que mantener; RLS y RPC cubren permisos y reglas | — |
+| Reglas de dinero en RPC transaccionales (`registrar_venta`, `registrar_pago` con abono FIFO) | Insert + update desde la app | La app hacía dos pasos y el saldo podía quedar mal (DEF-01); en la base es todo o nada | DA-02 |
+| Modo sin conexión con cola ordenada e ids del teléfono + `ejecutar_accion_offline` | Guardar y reenviar sin control | Reintentar no duplica ventas ni pagos | DA-01 (postergado hasta la estabilización), SPIKE-01 |
+| Jornadas y rutas guardadas en Supabase con bloqueo de la ruta iniciada en el servidor | Rutas en la memoria de la app | Se perdían al cerrar la app (DEF-03) | ADR-02, DA-06 |
+| Direcciones con coordenadas (latitud/longitud) para el mapa | Ordenar solo por texto de dirección | Resultado de SPIKE-02 | DA-07 |
+| El casero solo descarga su ruta y la de su compañero (RLS) | Filtrar en la app | Privacidad (AC-SEC-RUT-01) | DA-05 |
+| Auditoría con triggers en la base | Escribir la auditoría desde la app | No depende de que la app lo recuerde (DEF-02) | — |
+| Inicio con RUT vía Edge Function | Correo y contraseña | Los trabajadores conocen su RUT; el correo queda interno | — |
+| EAS Update para cambios de JavaScript | Una APK nueva por cada cambio | Los teléfonos se actualizan solos | — |
 
 ## 7. Limitaciones conocidas
 
