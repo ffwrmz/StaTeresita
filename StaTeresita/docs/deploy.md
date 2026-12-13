@@ -32,6 +32,8 @@ Todos los comandos se corren dentro de la carpeta `StaTeresita`.
    - `gestionar-trabajador`: pegar `supabase/functions/gestionar-trabajador/index.ts` (Verify JWT activado).
 5. Crear el primer gerente (ver README, sección 2) y desde la app (**Trabajadores**) crear a los trabajadores con su RUT.
 
+Guía paso a paso para que un tercero monte todo desde cero y registre tiempos: [guia-despliegue-limpio.md](guia-despliegue-limpio.md).
+
 ## 2. Cuenta de Expo y proyecto
 
 1. Crear una cuenta gratis en <https://expo.dev>.

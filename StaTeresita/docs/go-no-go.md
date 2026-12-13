@@ -10,7 +10,7 @@
 |---|---|---|---|
 | GATE-01 | Las 68 pruebas SQL pasan sobre v1.0.0 (`pruebas.todas()` 68/68) | [evidence/pruebas](../evidence/pruebas/) (`resumen_68_pasa.png`, `pruebas_todas.csv`) | **Cumple.** Repetir sobre el tag si cambia la base |
 | GATE-02 | CI en verde en el commit del tag (tsc + lint) | [evidence/ci](../evidence/ci/) (`ci_verde.png`, ejecución 49126158304 de `0e12d80`) | **Cumple parcial.** TypeScript en verde. **Desviación:** lint no se ejecuta (ESLint no instalado) |
-| GATE-03 | La base se monta desde cero en un Supabase vacío siguiendo la documentación (registro con tiempos y fallos) | [Completar: registro del montaje] ([deploy.md](deploy.md), sección 1) | **Pendiente** (Semana 17) |
+| GATE-03 | La base se monta desde cero en un Supabase vacío siguiendo la documentación (registro con tiempos y fallos) | [evidence/despliegue](../evidence/despliegue/) (registro con tiempos y fallos) | **Pendiente** (Semana 17) |
 | GATE-04 | La APK v1.0.0 instala y abre en un teléfono limpio, con mapa visible y login con RUT (build EAS + video corto) | [evidence/aceptacion](../evidence/aceptacion/) A-01 a A-09 | **Parcial.** APK nueva instalada y probada (9/9); falta teléfono limpio y video |
 | GATE-05 | Sin defectos de severidad Alta abiertos en venta, pago o permisos | [evidence/README.md](../evidence/README.md) (tabla de defectos) | **Cumple.** DEF-01 y DEF-03 (Alta) cerrados con prueba; DEF-10 cerrado con la migración del esquema base; sin defectos Alta abiertos |
 | GATE-06 | Transferencia TRF-01 a TRF-05 aprobada | [evidence/transferencia](../evidence/transferencia/) | **Pendiente** (Semana 17) |

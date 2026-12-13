@@ -55,7 +55,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 | DEF-06 | README de plantilla | README actual |
 | DEF-08 | Un trabajador desactivado podía vender | V-13 |
 | DEF-09 | Se podían quitar clientes de una ruta ya iniciada | R-08 |
-| DEF-10 | Montar la base desde cero fallaba (faltaban las tablas base) | Migraciones de esquema y reglas base; cierre definitivo con el despliegue en limpio (GATE-03) |
+| DEF-10 | Montar la base desde cero fallaba (faltaban tablas base e inventario, y una regla se creaba dos veces) | Migraciones de esquema y reglas base, más inventario, responsable de furgón y ventas como migraciones; probado en una base vacía: 36 migraciones sin error y PASA 68. Cierre definitivo con el despliegue en limpio (GATE-03) |
 | DEF-12 | 2 errores de tipos en TypeScript | 0 errores; CI en verde |
 | — | Accesibilidad: botones naranjas (3,6:1), texto tenue (2,8:1), íconos de 40 dp y letras de 10–11 px | Contraste 5,2:1 y 4,6:1, áreas táctiles ≥ 48 dp y letra mínima 12 px (`evidence/calidad`) |
 | — | "Registrar pago" mostraba "null" en ventas sin descripción | Muestra solo el nombre del cliente y la deuda |
@@ -92,3 +92,5 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 - Supabase en plan gratuito: el proyecto se pausa tras 7 días sin uso y no tiene respaldos automáticos.
 - **DEF-13:** la APK no viene de Play Store, por eso Android muestra un aviso de Play Protect al instalar ("Más detalles" > "Instalar de todas formas").
 - No hay pruebas automáticas de la interfaz (solo de base de datos y tipos).
+
+**Hallazgo corregido:** en "Registrar pago", las ventas sin descripción aparecían como "Claudia Morales (prueba)- null (Debe: …)". Corregido el 13-12-2026 (commit `746b5aa`): ahora muestra solo el nombre y la deuda.

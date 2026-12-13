@@ -1,5 +1,11 @@
 # Scripts de Supabase – Santa Teresita
 
+> **Para montar la base desde cero usa solo `migrations/`**, en orden de nombre (ver `docs/deploy.md`).
+> Los scripts `01_` a `05_` de esta carpeta son históricos: su contenido ya está dentro de `migrations/`
+> (`20261109000200_inventario.sql`, `20261109000300_furgon_responsable.sql`, `20261109000400_ventas_productos.sql`).
+> `02_productos_iniciales.sql` sigue sirviendo para cargar productos de ejemplo.
+
+
 Se pegan en Supabase > SQL Editor > Run, en este orden (todos se pueden repetir sin duplicar datos):
 
 1. `01_inventario.sql`        – ubicaciones (bodega y furgones), stock, movimientos y la función `mover_stock`.

@@ -43,15 +43,6 @@ create trigger trigger_actualizar_saldo after insert on public.pagos
 drop policy if exists "Permitir lectura de perfil propio" on public.perfiles;
 create policy "Permitir lectura de perfil propio" on public.perfiles
   for select to public using (auth.uid() = id);
-drop policy if exists "perfiles_dueno_leer" on public.perfiles;
-create policy "perfiles_dueno_leer" on public.perfiles
-  for select to authenticated using (get_rol_usuario() = 'dueno');
-drop policy if exists "perfiles_vendedor_leer_equipo" on public.perfiles;
-create policy "perfiles_vendedor_leer_equipo" on public.perfiles
-  for select to authenticated using (get_rol_usuario() = 'vendedor' and rol in ('dueno', 'vendedor'));
-drop policy if exists "perfiles_dueno_modificar" on public.perfiles;
-create policy "perfiles_dueno_modificar" on public.perfiles
-  for update to authenticated using (get_rol_usuario() = 'dueno') with check (get_rol_usuario() = 'dueno');
 
 -- clientes
 drop policy if exists "Lectura de clientes según rol" on public.clientes;
