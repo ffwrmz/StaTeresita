@@ -47,7 +47,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "postinstall": "node ./scripts/copiar-worker-maplibre.js",
-    "actualizar": "eas update --channel preview --environment preview --message"
+    "actualizar": "eas update --channel preview --environment preview --platform android --message"
   },
   "private": true
 }

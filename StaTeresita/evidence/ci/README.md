@@ -16,4 +16,4 @@
   Supabase > SQL Editor después de cada cambio en la base (ver [../pruebas/](../pruebas/)).
 - El funcionamiento en el teléfono: checklist de [../aceptacion/](../aceptacion/).
 
-**Evidencia:** [Pegar enlace o captura de una ejecución en verde: GitHub > pestaña Actions > CI]
+**Evidencia:** ejecución en verde del 13-12-2026: https://github.com/ffwrmz/StaTeresita/actions/runs/49122156337 · captura `ci_verde.png`
