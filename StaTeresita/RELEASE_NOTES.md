@@ -5,7 +5,8 @@
 Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositorio
 `ffwrmz/StaTeresita` (rama `main`, después de unir el PR #2).
 
-- **Artefacto:** APK v1.0.0 (EAS Build, perfil `preview`): [Completar enlace de expo.dev]
+- **Artefacto:** APK v1.0.0 (EAS Build, perfil `preview`, 13-12-2026): build `8482bf17-a5c0-4839-8c17-4d639d690462` — https://expo.dev/accounts/ffwr/projects/stateresita/builds/8482bf17-a5c0-4839-8c17-4d639d690462
+- **Actualización publicada (EAS Update, canal `preview`, runtime 1.0.0):** grupo `b7e6b869-f6eb-4be0-9340-a796d0f0157b`, commit `746b5aa` — "Accesibilidad y arreglo en Registrar pago"
 
 ### Requisitos
 - Android 8 o superior (APK generada con EAS Build, perfil `preview`).
