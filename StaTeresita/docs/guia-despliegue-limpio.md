@@ -21,7 +21,7 @@ Opción A (recomendada, con terminal):
 ```bash
 git clone https://github.com/ffwrmz/StaTeresita.git
 cd StaTeresita/StaTeresita
-git checkout v1.0.0-rc2      # versión con las migraciones corregidas
+git checkout v1.0.0-rc3      # versión con las migraciones corregidas
 npx supabase login
 npx supabase link --project-ref TU_REF      # TU_REF está en la URL del proyecto: https://TU_REF.supabase.co
 npx supabase db push                        # corre supabase/migrations/ en orden; pide la contraseña del paso 1
@@ -29,7 +29,7 @@ npx supabase db push                        # corre supabase/migrations/ en orde
 Si la opción A da algún error (por ejemplo, que falta `config.toml`), anótalo y usa la opción B.
 
 Opción B (sin terminal): en **SQL Editor**, abre cada archivo de `supabase/migrations/` **en orden de nombre**
-(el primero es `20261109000000_esquema_base.sql`), pega su contenido y aprieta **Run**. Son 36 archivos.
+(el primero es `20261109000000_esquema_base.sql`), pega su contenido y aprieta **Run**. Son 37 archivos.
 
 📸 Captura: `despliegue_migraciones.png` (el final sin errores).
 

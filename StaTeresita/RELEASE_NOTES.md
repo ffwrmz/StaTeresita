@@ -55,7 +55,7 @@ Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositor
 | DEF-06 | README de plantilla | README actual |
 | DEF-08 | Un trabajador desactivado podía vender | V-13 |
 | DEF-09 | Se podían quitar clientes de una ruta ya iniciada | R-08 |
-| DEF-10 | Montar la base desde cero fallaba (faltaban tablas base e inventario, y una regla se creaba dos veces) | Migraciones de esquema y reglas base, más inventario, responsable de furgón y ventas como migraciones; probado en una base vacía: 36 migraciones sin error y PASA 68. Cierre definitivo con el despliegue en limpio (GATE-03) |
+| DEF-10 | Montar la base desde cero fallaba (faltaban tablas base e inventario, y una regla se creaba dos veces) | Migraciones de esquema y reglas base, más inventario, responsable de furgón y ventas como migraciones; permisos de la API para `authenticated` (en un proyecto nuevo faltaban y 7 pruebas daban "permission denied"); probado en una base vacía: 37 migraciones sin error y PASA 68. Cierre definitivo con el despliegue en limpio (GATE-03) |
 | DEF-12 | 2 errores de tipos en TypeScript | 0 errores; CI en verde |
 | — | Accesibilidad: botones naranjas (3,6:1), texto tenue (2,8:1), íconos de 40 dp y letras de 10–11 px | Contraste 5,2:1 y 4,6:1, áreas táctiles ≥ 48 dp y letra mínima 12 px (`evidence/calidad`) |
 | — | "Registrar pago" mostraba "null" en ventas sin descripción | Muestra solo el nombre del cliente y la deuda |

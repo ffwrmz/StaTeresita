@@ -8,7 +8,7 @@
 | Realizado por | [Completar: nombre] (integrante que no escribió el código desplegado) |
 | Fecha | [Completar: dd-mm-2026] |
 | Entorno | Proyecto de Supabase **nuevo y vacío**: [Completar: nombre, región, versión de Postgres, plan] |
-| Versión del repositorio | tag `v1.0.0-rc2` (incluye la corrección de DEF-10: migraciones completas) |
+| Versión del repositorio | tag `v1.0.0-rc3` (incluye la corrección de DEF-10: migraciones completas y permisos de la API) |
 | Documentación seguida | `docs/deploy.md`, sección 1 |
 
 ## Registro paso a paso
