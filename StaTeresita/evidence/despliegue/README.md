@@ -5,7 +5,7 @@
 
 | Dato | Valor |
 |---|---|
-| Realizado por | [Completar: nombre] (integrante que no escribió el código desplegado) |
+| Realizado por | Benja [Completar: apellido] (integrante que no escribió el código desplegado) |
 | Fecha | 13-12-2026 |
 | Entorno | Proyecto de Supabase **nuevo y vacío**: [Completar: nombre, región, versión de Postgres, plan] |
 | Versión del repositorio | tag `v1.0.0-rc4` (incluye la corrección de DEF-10: migraciones completas y permisos de la API y del servicio) |
@@ -20,22 +20,25 @@
 | 3 | Verificar `select resultado, count(*) from pruebas.todas() group by 1;` → PASA 68 | | | | Falla, luego OK | Primero **61 PASA / 7 FALLA** (R-01, R-02, R-03, R-06, R-07, T-05, T-06: "permission denied for table ruta_paradas"): en un proyecto nuevo faltaban los permisos de la API. Se agregó la migración `20261213000000_permisos_api.sql` → **68 PASA** (`despliegue_68_pasa.jpg`) |
 | 4 | Desplegar Edge Functions `login-rut` (Verify JWT desactivado) y `gestionar-trabajador` | | | | Falla (1er intento) | Las funciones se crearon con nombre al azar y luego se cambió solo el nombre visible: las URL quedaron `…/functions/v1/smart-function` y `…/bright-function` (más una sobrante `smooth-action`), y la app las llama por `login-rut` / `gestionar-trabajador`, así que el login fallaría (`despliegue_functions_1er_intento.jpg`). Se aclaró la guía y `deploy.md`. [Completar: recreadas con el nombre exacto → captura `despliegue_functions.png`] |
 | 5 | Crear el primer gerente (README, sección 2) | | | | | |
-| 6 | Conectar la app al proyecto nuevo (`.env` con URL y clave pública) y entrar con RUT | | | | Falla, luego OK | Claves tomadas de Supabase > **Connect** > Expo Router. Con la contraseña correcta respondía "RUT o contraseña incorrectos" (401): el rol `service_role` no tenía permisos sobre las tablas y `login-rut` no encontraba el perfil. Se dieron los permisos (migración `20261213010000_permisos_servicio.sql`) → login OK. [Completar: captura `despliegue_login.png`] |
+| 6 | Conectar la app al proyecto nuevo (`.env` con URL y clave pública) y entrar con RUT | | | | Falla, luego OK | Claves tomadas de Supabase > **Connect** > Expo Router. Con la contraseña correcta respondía "RUT o contraseña incorrectos" (401): el rol `service_role` no tenía permisos sobre las tablas y `login-rut` no encontraba el perfil. Se dieron los permisos (migración `20261213010000_permisos_servicio.sql`) → login OK (`despliegue_login.jpg`) |
 | | **Total** | | | **[__ min]** | | |
 
 ## Evidencias
 - `despliegue_migraciones.png`: migraciones corridas sin error. [Pegar]
+- `despliegue_7_falla_permisos.jpg`: primer resultado de las pruebas en el proyecto nuevo (7 FALLA por permisos). ✔
 - `despliegue_68_pasa.jpg`: `pruebas.todas()` con PASA 68 en el proyecto nuevo (después de la migración de permisos). ✔
 - `despliegue_functions_1er_intento.jpg`: primer intento, con las URL incorrectas. ✔
 - `despliegue_functions.png`: Edge Functions recreadas con el nombre exacto (URL `/functions/v1/login-rut`). [Pegar]
-- `despliegue_login.png`: la app conectada al proyecto nuevo, entrando con RUT. [Pegar]
+- `despliegue_usuarios_prueba.png`: usuarios de prueba confirmados y con perfil (diagnóstico del login). ✔
+- `despliegue_login_401_logs.png`: Logs de `login-rut` con 401 antes de dar permisos a `service_role`. ✔
+- `despliegue_login.jpg`: la app conectada al proyecto nuevo, entrando con el RUT del gerente de prueba ("Hola, Gerente Prueba"), 13-12-2026 19:53. ✔
 
 ## Intervención de los autores
-[Completar: Ninguna / en el paso __ hubo que aclarar __]
+El equipo no intervino en el despliegue; los fallos se reportaron y se corrigieron en el repositorio (ver abajo).
 
 ## Correcciones a la documentación derivadas
 - Migración nueva `20261213000000_permisos_api.sql` (permisos de la API en proyectos nuevos).
 - `docs/guia-despliegue-limpio.md` y `docs/deploy.md`: el nombre de la Edge Function debe ser exacto (es su URL y no se cambia después).
-- [Completar: commit]
+- Commits `94ed300`, `cecd0cc` y `c5abe1b` (versiones candidatas `v1.0.0-rc2`, `rc3` y `rc4`).
 
 **Resultado global:** **Cumple** (GATE-03): la base se montó desde cero en un proyecto nuevo y la app funcionó con él, tras corregir en el repositorio los 4 problemas encontrados. Con esto DEF-10 queda cerrado definitivamente (la base se monta desde cero).
