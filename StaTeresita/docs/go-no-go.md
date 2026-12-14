@@ -41,8 +41,8 @@
 
 | Nombre | Rol | Firma | Fecha |
 |---|---|---|---|
-| Javier Cornejo | Confiabilidad y seguridad: modo sin conexión y acceso a rutas (RSK-06, RSK-09); coordinación de la transferencia | [firma] | 13-12-2026 |
-| Mateo González | Integración con la base y regresión (RSK-01, RSK-07); despliegue en limpio | [firma] | 13-12-2026 |
-| Vicente Herrera | Protección de datos, rendimiento y calendario (RSK-04, RSK-05, RSK-10); tag final | [firma] | 13-12-2026 |
-| Fernanda Ramírez | Integridad de pagos y producto (RSK-02, RSK-08); desarrollo, evidencias y documentación de la versión | [firma] | 13-12-2026 |
-| Dueño del negocio | Cliente | [firma al iniciar el piloto] | — |
+| Javier Cornejo | Confiabilidad y seguridad: modo sin conexión y acceso a rutas (RSK-06, RSK-09); coordinación de la transferencia | [Javier Cornejo] | 13-12-2026 |
+| Mateo González | Integración con la base y regresión (RSK-01, RSK-07); despliegue en limpio | [Mateo González] | 13-12-2026 |
+| Vicente Herrera | Protección de datos, rendimiento y calendario (RSK-04, RSK-05, RSK-10); tag final | [Vicente Herrera] | 13-12-2026 |
+| Fernanda Ramírez | Integridad de pagos y producto (RSK-02, RSK-08); desarrollo, evidencias y documentación de la versión | [Fernanda Ramírez] | 13-12-2026 |
+| Dueño del negocio | Cliente | [Gonzalo Salas] | 13-12-2026 |
