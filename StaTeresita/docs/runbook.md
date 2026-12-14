@@ -89,7 +89,7 @@ Para instalar o publicar ver [deploy.md](deploy.md). Si se perdieron datos o se 
 
 | Tarea | Responsable |
 |---|---|
-| Revisión de salud semanal y respaldo (`pg_dump`) | [Completar] |
-| Publicar actualizaciones (`npm run actualizar`) | [Completar] |
+| Revisión de salud semanal y respaldo (`pg_dump`) | Fernanda Ramírez |
+| Publicar actualizaciones (`npm run actualizar`) | Fernanda Ramírez |
 | Alta/baja de trabajadores y permisos | Gerente |
-| Soporte a trabajadores en terreno | [Completar] |
+| Soporte a trabajadores en terreno | Gerente del negocio, con apoyo de Javier Cornejo |
