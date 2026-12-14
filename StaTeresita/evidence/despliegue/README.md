@@ -5,7 +5,7 @@
 
 | Dato | Valor |
 |---|---|
-| Realizado por | Benja (persona que no escribió el código desplegado) |
+| Realizado por | Benjamin Garrido (persona que no escribió el código desplegado) |
 | Fecha | 13-12-2026 |
 | Entorno | Proyecto de Supabase **nuevo y vacío**: proyecto `cxmdrrofkarlenxlqejn` (creado el 13-12-2026 solo para esta prueba) |
 | Versión del repositorio | tag `v1.0.0-rc4` (incluye la corrección de DEF-10: migraciones completas y permisos de la API y del servicio) |
