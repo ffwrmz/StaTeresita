@@ -2,7 +2,7 @@
 
 **Alcance de la decisión:** liberar v1.0.0 como **piloto controlado** con el negocio, no como producción abierta.
 **Versión evaluada:** rama `mejoras-ajustes`, commit `0e12d80` (tag `v1.0.0-rc1` tras unir el PR #2 a `main`; `v1.0.0` al firmar esta acta).
-**Fecha de evaluación:** 13-12-2026 · **Fecha de la decisión:** [Completar]
+**Fecha de evaluación:** 13-12-2026 · **Fecha de la decisión:** 13-12-2026
 
 ## Criterios (GATE)
 
@@ -13,7 +13,7 @@
 | GATE-03 | La base se monta desde cero en un Supabase vacío siguiendo la documentación (registro con tiempos y fallos) | [evidence/despliegue](../evidence/despliegue/) (registro con tiempos y fallos) | **Cumple** (13-12-2026): montada desde cero en un proyecto nuevo; 4 fallos encontrados y corregidos en el repositorio (DEF-10) |
 | GATE-04 | La APK v1.0.0 instala y abre en un teléfono limpio, con mapa visible y login con RUT (build EAS + video corto) | [evidence/aceptacion](../evidence/aceptacion/) A-01 a A-09 | **Parcial.** APK nueva instalada y probada (9/9); falta teléfono limpio y video |
 | GATE-05 | Sin defectos de severidad Alta abiertos en venta, pago o permisos | [evidence/README.md](../evidence/README.md) (tabla de defectos) | **Cumple.** DEF-01 y DEF-03 (Alta) cerrados con prueba; DEF-10 cerrado con la migración del esquema base; sin defectos Alta abiertos |
-| GATE-06 | Transferencia TRF-01 a TRF-05 aprobada | [evidence/transferencia](../evidence/transferencia/) | **Pendiente** (Semana 17) |
+| GATE-06 | Transferencia TRF-01 a TRF-05 aprobada | [evidence/transferencia](../evidence/transferencia/) | **Cumple** (13-12-2026): TRF-01, 03, 04 y 05 por Felipe Orostica ("todo correcto e intuitivo") y TRF-02 por Benja, ambos sin intervención del equipo |
 
 ## Plan para cerrar los pendientes (Semana 17)
 
@@ -34,15 +34,15 @@
 - Antes de operar con datos reales, borrar los datos de prueba (RSK-14).
 
 ## Decisión
-- **Decisión:** [Completar: Go / No-Go]
-- **Condiciones:** [Completar: ej. Go condicionado a cerrar GATE-03 y GATE-06]
+- **Decisión:** **Go** — liberar v1.0.0 como piloto controlado con el negocio.
+- **Condiciones:** borrar los datos de prueba antes de operar (`supabase/seeds/borrar_datos_prueba_total.sql`, RSK-14); respaldo semanal con `pg_dump` (RSK-12); transferir las cuentas (GitHub, Supabase, Expo, Google) al dueño (RSK-16); desviaciones aceptadas: lint sin configurar (GATE-02) y sin video en teléfono limpio (GATE-04).
 
 ## Firmas
 
 | Nombre | Rol | Firma | Fecha |
 |---|---|---|---|
-| Javier Cornejo | [Completar] | [Completar] | [Completar] |
-| Mateo González | [Completar] | [Completar] | [Completar] |
-| Vicente Herrera | [Completar] | [Completar] | [Completar] |
-| Fernanda Ramírez | [Completar] | [Completar] | [Completar] |
-| Dueño del negocio | Cliente | [Completar] | [Completar] |
+| Javier Cornejo | Confiabilidad y seguridad: modo sin conexión y acceso a rutas (RSK-06, RSK-09); coordinación de la transferencia | [firma] | 13-12-2026 |
+| Mateo González | Integración con la base y regresión (RSK-01, RSK-07); despliegue en limpio | [firma] | 13-12-2026 |
+| Vicente Herrera | Protección de datos, rendimiento y calendario (RSK-04, RSK-05, RSK-10); tag final | [firma] | 13-12-2026 |
+| Fernanda Ramírez | Integridad de pagos y producto (RSK-02, RSK-08); desarrollo, evidencias y documentación de la versión | [firma] | 13-12-2026 |
+| Dueño del negocio | Cliente | [firma al iniciar el piloto] | — |

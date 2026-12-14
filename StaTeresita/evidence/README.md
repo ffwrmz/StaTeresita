@@ -13,7 +13,7 @@ Qué se probó, cómo y dónde está la prueba. Versión evaluada: rama `mejoras
 | [calidad/](calidad/) | Atributos de calidad (RNF) y accesibilidad | Cronómetro, pruebas automáticas, revisión de contraste y tamaños | Listo: medido con `adb` el 13-12-2026 (5 de 6 cumplen; inicio en frío 3,7 s y APK 105 MB no cumplen) y 4 mejoras de accesibilidad corregidas |
 | [ci/](ci/) | DEF-05: revisión automática al subir cambios | GitHub Actions (`npm ci` + TypeScript) | Listo (`ci_verde.png`) |
 | [despliegue/](despliegue/) | GATE-03 / TRF-02: la base se monta desde cero siguiendo la documentación (DEF-10) | Despliegue en un Supabase vacío por un integrante que no escribió el código | [Completar: registro y capturas] |
-| [transferencia/](transferencia/) | Entrega del sistema a quien lo opera | Checklist de accesos y documentos | Pendiente: TRF-01 a TRF-05 (Semana 17) |
+| [transferencia/](transferencia/) | Entrega del sistema a quien lo opera | Checklist de accesos y documentos | Listo: TRF-01 a TRF-05 en Pasa (Felipe Orostica y Benja, sin intervención del equipo) |
 
 ## Defectos y su prueba de cierre
 
