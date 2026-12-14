@@ -17,19 +17,19 @@ y cualquier problema o duda.
 3. Cuando termine de crearse, en **Project Settings → API** copia la **Project URL** y la **clave pública** (`anon` / `publishable`).
 
 ## Paso 2 — Crear la base (todas las migraciones, en orden)
-Opción A (recomendada, con terminal):
+1. Descarga el código:
 ```bash
 git clone https://github.com/ffwrmz/StaTeresita.git
 cd StaTeresita/StaTeresita
-git checkout v1.0.0-rc3      # versión con las migraciones corregidas
-npx supabase login
-npx supabase link --project-ref TU_REF      # TU_REF está en la URL del proyecto: https://TU_REF.supabase.co
-npx supabase db push                        # corre supabase/migrations/ en orden; pide la contraseña del paso 1
+git checkout v1.0.0-rc4      # versión con las migraciones y permisos corregidos
 ```
-Si la opción A da algún error (por ejemplo, que falta `config.toml`), anótalo y usa la opción B.
+2. En Supabase, **SQL Editor**: abre cada archivo de `supabase/migrations/` **en orden de nombre**
+   (el primero es `20261109000000_esquema_base.sql` y los dos últimos son los de **permisos**:
+   `20261213000000_permisos_api.sql` y `20261213010000_permisos_servicio.sql`), pega su contenido y aprieta **Run**. Son 38 archivos.
+   Si Supabase muestra un aviso de "destructive" o de RLS, aprieta **Run** igual (o "Run without RLS").
 
-Opción B (sin terminal): en **SQL Editor**, abre cada archivo de `supabase/migrations/` **en orden de nombre**
-(el primero es `20261109000000_esquema_base.sql`), pega su contenido y aprieta **Run**. Son 37 archivos.
+> No uses `npx supabase link` / `db push`: el repositorio no tiene `supabase/config.toml` y el comando falla
+> (se probó en el despliegue en limpio del 13-12-2026).
 
 📸 Captura: `despliegue_migraciones.png` (el final sin errores).
 
@@ -52,11 +52,17 @@ Debe dar **PASA 68**. Si hay FALLA, corre `select * from pruebas.todas() where r
 📸 Captura: `despliegue_68_pasa.png`.
 
 ## Paso 4 — Funciones del servidor (Edge Functions)
-En **Edge Functions → Deploy a new function → Via Editor**:
-1. Nombre `login-rut`: pega el contenido de `supabase/functions/login-rut/index.ts` → **Deploy**. Después, en su configuración, **desactiva "Verify JWT"**.
-2. Nombre `gestionar-trabajador`: pega `supabase/functions/gestionar-trabajador/index.ts` → **Deploy** (deja "Verify JWT" activado).
+⚠️ **El nombre que escribes al crear la función es su dirección (slug) y no se puede cambiar después.** La app las llama
+exactamente como `login-rut` y `gestionar-trabajador`. Si la creas con otro nombre (o el que Supabase propone al azar,
+como "smart-function") y luego le cambias solo el nombre visible, la app **no la encuentra**: hay que borrarla y crearla de nuevo.
 
-📸 Captura: `despliegue_functions.png` (las dos funciones activas).
+En **Edge Functions → Deploy a new function → Via Editor**:
+1. En el **primer campo (Function name)** escribe exactamente `login-rut`. Pega el contenido de `supabase/functions/login-rut/index.ts` → **Deploy**.
+   Después, en su configuración, **desactiva "Verify JWT"**.
+2. Igual con el nombre exacto `gestionar-trabajador` y el contenido de `supabase/functions/gestionar-trabajador/index.ts` → **Deploy** (deja "Verify JWT" activado).
+3. **Verifica** en la lista que las URL terminen en `/functions/v1/login-rut` y `/functions/v1/gestionar-trabajador`. Borra cualquier otra función de prueba.
+
+📸 Captura: `despliegue_functions.png` (las dos funciones con sus URL completas).
 
 ## Paso 5 — Conectar la app y entrar con RUT
 1. En la carpeta del proyecto:
@@ -64,8 +70,14 @@ En **Edge Functions → Deploy a new function → Via Editor**:
 npm install
 cp .env.example .env
 ```
-2. Abre `.env` y pon la **Project URL** y la **clave pública** del paso 1.
-3. Ejecuta `npx expo start` y escanea el QR con **Expo Go**.
+2. Abre `.env` y pon la **Project URL** y la **clave pública** de tu proyecto. La forma más fácil de obtenerlas:
+   botón **Connect** (arriba en Supabase) → pestaña **Mobile Frameworks** → framework **Expo Router** → copia los valores
+   de `EXPO_PUBLIC_SUPABASE_URL` y de la clave (`…_ANON_KEY` o `…_PUBLISHABLE_KEY`) a `EXPO_PUBLIC_SUPABASE_URL` y
+   `EXPO_PUBLIC_SUPABASE_KEY` del `.env`. **No** edites `src/lib/supabase.ts`: lee estos valores del `.env`.
+3. Ejecuta `npx expo start -c` y escanea el QR con **Expo Go** (la `-c` limpia la caché para que tome el `.env` nuevo).
+   - Si dice "RUT o contraseña incorrectos" con la contraseña correcta: falta correr la migración de permisos
+     `20261213010000_permisos_servicio.sql` (la función de login no puede leer los perfiles). Mira el motivo en
+     *Edge Functions → login-rut → Logs* (líneas que empiezan con `[login-rut]`).
 4. Entra con el RUT `11111111-1` y la contraseña que le pusiste a `gerente@prueba.cl`.
 
 📸 Captura: `despliegue_login.png` (el inicio de la app con "Hola, Gerente Prueba").

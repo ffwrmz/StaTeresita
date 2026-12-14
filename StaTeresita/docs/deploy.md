@@ -28,6 +28,7 @@ Todos los comandos se corren dentro de la carpeta `StaTeresita`.
    En un proyecto que ya está funcionando, correr solo los que falten.
 3. Verificar: `select resultado, count(*) from pruebas.todas() group by 1;` → **PASA 68**.
 4. **Edge Functions** (*Deploy a new function > Via Editor*):
+   **El nombre del primer campo es la dirección de la función y no se cambia después:** debe ser exactamente `login-rut` y `gestionar-trabajador` (la URL tiene que terminar en `/functions/v1/login-rut`). Si quedó con otro nombre, bórrala y créala de nuevo.
    - `login-rut`: pegar `supabase/functions/login-rut/index.ts` y **desactivar "Verify JWT"**.
    - `gestionar-trabajador`: pegar `supabase/functions/gestionar-trabajador/index.ts` (Verify JWT activado).
 5. Crear el primer gerente (ver README, sección 2) y desde la app (**Trabajadores**) crear a los trabajadores con su RUT.
