@@ -1,6 +1,6 @@
 # Notas de versión — Santa Teresita
 
-## v1.0.0 (candidata) — diciembre 2026
+## v1.0.0 — 13 de diciembre de 2026
 
 Primera versión para uso del negocio. Corresponde al tag `v1.0.0` del repositorio
 `ffwrmz/StaTeresita` (rama `main`, después de unir el PR #2).

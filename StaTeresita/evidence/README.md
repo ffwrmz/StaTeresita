@@ -1,7 +1,7 @@
 # Evidencias — Santa Teresita v1.0.0
 
-Qué se probó, cómo y dónde está la prueba. Versión evaluada: rama `mejoras-ajustes`
-(antes de unir a `main` y crear el tag `v1.0.0`). Fecha de recolección: 13-12-2026.
+Qué se probó, cómo y dónde está la prueba. Versión evaluada: tag `v1.0.0` (commit `ce9706f` en `main`).
+Las pruebas y el checklist se recolectaron el 13-12-2026 sobre `mejoras-ajustes` (`0e12d80`) y se repitieron en `main` antes del tag.
 
 | Carpeta | Qué respalda | Método | Estado |
 |---|---|---|---|
@@ -23,9 +23,9 @@ Qué se probó, cómo y dónde está la prueba. Versión evaluada: rama `mejoras
 | DEF-02 | Auditoría vacía | Triggers `_auditar` (incluye rutas, migración 20261212200000) | AU-01, AU-02, [auditoria/](auditoria/) | Cerrado |
 | DEF-03 | La ruta desaparecía al reabrir la app | Rutas en la base (`jornadas`, `ruta_paradas`) | R-01, R-02; checklist A-04 | Cerrado |
 | DEF-04 | Había que iniciar sesión cada vez | Sesión persistente (`persistSession`) | Checklist A-01 | Cerrado |
-| DEF-05 | Sin control automático al hacer push | Workflow de CI (`.github/workflows/ci.yml`) | [ci/](ci/) | Cerrado (falta captura en verde) |
+| DEF-05 | Sin control automático al hacer push | Workflow de CI (`.github/workflows/ci.yml`) | [ci/](ci/) | Cerrado |
 | DEF-06 | README de plantilla | README con base desde cero, usuarios de prueba y demo | `README.md` | Cerrado |
 | DEF-07 | Pago exacto no dejaba la venta "pagada" | Trigger de saldo | P-02 | Cerrado |
-| DEF-10 | En un Supabase vacío, las migraciones fallaban: no existían `clientes`, `ventas_pedidos` ni `pagos` (Alta/P0) | Migraciones `20261109000000_esquema_base.sql` y `20261109000100_reglas_base.sql` (commits `dbc638d`, `dcaaf36`) | GATE-03, despliegue en limpio ([go-no-go](../docs/go-no-go.md)) | Corregido; cierre definitivo pendiente de GATE-03 |
+| DEF-10 | En un Supabase vacío, las migraciones fallaban: no existían `clientes`, `ventas_pedidos` ni `pagos` (Alta/P0) | Migraciones `20261109000000_esquema_base.sql` y `20261109000100_reglas_base.sql` (commits `dbc638d`, `dcaaf36`), más inventario, ventas_productos, `permisos_api` y `permisos_servicio` (rc2 a rc4) | GATE-03: [despliegue/](despliegue/) | Cerrado (GATE-03 Cumple, 13-12-2026) |
 | DEF-12 | TypeScript con 2 errores de tipos (`(tabs)/_layout.tsx`, `cliente/[id].tsx`) | Corregidos en `fd98995` | [ci/](ci/): CI en verde | Cerrado |
 | DEF-13 | Android (Play Protect) advierte al instalar la APK fuera de Play Store | Limitación aceptada: "Instalar de todas formas"; a futuro, Play Store en prueba interna | — | Abierto (aceptado) |
